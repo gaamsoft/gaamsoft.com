@@ -9,7 +9,7 @@
 .calibros-designers>div{display:flex;flex-direction:column;gap:4px;padding-left:13px;border-left:2px solid #35b9e3}
 .calibros-designers b{font:700 12px Manrope,sans-serif;color:#fff}
 .calibros-designers span{font-size:11px;line-height:1.5;color:#b8c9dd}
-.calibros-screen{width:min(410px,88%);min-height:275px;position:relative;z-index:1;overflow:hidden;border:1px solid #ffffff70;border-radius:12px;background:#f7faff;box-shadow:0 30px 70px #06162a70;transform:rotate(-4deg) translateY(8px)}
+.calibros-screen{display:block;width:min(560px,94%);height:auto;aspect-ratio:16/9;object-fit:cover;position:relative;z-index:1;border:1px solid #ffffff70;border-radius:12px;background:#f7faff;box-shadow:0 30px 70px #06162a70;transform:rotate(-4deg) translateY(8px)}
 .calibros-screen-top{height:42px;display:flex;align-items:center;gap:9px;padding:0 14px;background:#fff;border-bottom:1px solid #e6edf5;color:#30435e;font:700 11px Manrope,sans-serif}
 .calibros-screen-top>i{width:7px;height:7px;border-radius:50%;background:#d5dfeb}
 .calibros-screen-top>i:first-of-type{margin-left:auto}
