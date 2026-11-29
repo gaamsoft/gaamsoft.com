@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Record browser activity and use the captured HTTP traffic as the starting point for a CALIBROs WebTest.">
+  <title>Browser Recording | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    .steps{display:grid;gap:13px;margin:20px 0 28px}.step{display:flex;gap:15px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px 19px}.num{flex:0 0 32px;height:32px;border-radius:9px;background:#eaf3fd;color:var(--blue);font-weight:750;display:grid;place-items:center}.step p{margin:0;color:var(--muted);font-size:14px}.step h3{margin:1px 0 5px}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a class="active" href="../browser-recording/" aria-current="page">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../webtest-designer/">WebTest Designer</a> &nbsp;›&nbsp; Browser Recording</div>
+      <div class="eyebrow">Chapter 05</div>
+      <h1>Browser Recording</h1>
+      <p class="lead">Browser Recording helps you create a WebTest from real browser activity. Instead of manually describing every HTTP interaction from scratch, you navigate through the application and use the captured traffic as the starting point for your test.</p>
+
+      <div class="callout">
+        <strong>Record real application traffic.</strong>
+        <p>CALIBROs captures the HTTP activity generated by the browser and makes it available for your WebTest workflow. The recording is a starting point: review and adapt it before relying on it in repeatable tests.</p>
+      </div>
+
+      <h2>When to use browser recording</h2>
+      <p>Recording is particularly useful when you need to understand the requests behind an application workflow, such as signing in, navigating between pages or submitting a form. It can save time when creating the first version of a scenario and help reveal requests that are not obvious from the user interface.</p>
+
+      <h2>Record a user journey</h2>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Start a browser recording</h3><p>From the CALIBROs extension in Visual Studio Code, start the browser-recording workflow. Use the browser session opened for the recording.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Navigate through the application</h3><p>Perform the actions that represent the user journey you want to test. For example, open the application, sign in and navigate to the page or operation you want to exercise.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Stop the recording</h3><p>When the relevant workflow is complete, stop the recording in the extension. The captured HTTP traffic can then be reviewed and used to build the WebTest.</p></div></div>
+        <div class="step"><span class="num">4</span><div><h3>Review the captured requests</h3><p>Inspect the recorded requests and keep the interactions that are relevant to the scenario. Remove noise such as unrelated resources or requests generated by incidental navigation when they are not needed.</p></div></div>
+        <div class="step"><span class="num">5</span><div><h3>Save and refine the WebTest</h3><p>Use the captured traffic as the basis for your WebTest, then add the variables, validations, data sources and reusable steps needed to make the scenario repeatable.</p></div></div>
+      </div>
+
+      <h2>Recording is the beginning, not the finished test</h2>
+      <p>A browser session contains more activity than a load-test scenario usually needs. A recorded workflow may include static resources, analytics calls, background polling and values that change between sessions. Review the captured traffic and decide which requests represent the behavior you want to test.</p>
+      <ul>
+        <li>Keep the requests that are essential to the user journey.</li>
+        <li>Check request methods, URLs, headers and bodies.</li>
+        <li>Identify session cookies, authentication tokens and dynamic values.</li>
+        <li>Replace recorded values that should vary between runs with context variables or data-source values.</li>
+        <li>Add validations so the test checks the expected application behavior, not only that requests completed.</li>
+      </ul>
+
+      <h2>Recording without a reverse proxy</h2>
+      <p>CALIBROs browser recording is designed to capture browser traffic without requiring you to route the application through a separately configured reverse proxy. This avoids making proxy configuration and certificate installation part of the normal recording workflow.</p>
+
+      <div class="callout">
+        <strong>Always validate the generated scenario.</strong>
+        <p>Successful recording does not guarantee that the resulting WebTest is ready for repeated execution. Review dependencies between requests, dynamic values and expected responses, then run and debug the scenario.</p>
+      </div>
+
+      <h2>Continue refining your WebTest</h2>
+      <p>After recording, use the HTTP Requests chapter to understand and edit request definitions. The Variables &amp; Context and Data Sources chapters explain how to handle values that change between sessions or iterations.</p>
+
+      <div class="next"><a href="../webtest-designer/"><small>Previous chapter</small><strong>← WebTest Designer</strong></a><a href="../http-requests/"><small>Next chapter</small><strong>HTTP Requests →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
