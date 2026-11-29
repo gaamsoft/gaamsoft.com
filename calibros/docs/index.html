@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="CALIBROs user manual: installation, webtest design, recording, data sources, debugging and YAML reference.">
+  <title>CALIBROs User Manual | GaaM Soft</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--surface:#fff;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center}
+    .container{width:min(1080px,calc(100% - 48px));margin:auto}.topbar .container{display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:13px;color:var(--muted)}
+    .hero{padding:76px 0 62px;background:linear-gradient(120deg,#edf5ff 0%,#f8fbff 60%,#eef7ff 100%);border-bottom:1px solid var(--line)}
+    .eyebrow{font-size:12px;letter-spacing:1.8px;font-weight:700;color:var(--blue);text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,64px);line-height:1.08;letter-spacing:-2.5px;margin:18px 0 18px}
+    .lead{max-width:680px;color:var(--muted);font-size:19px;margin:0}
+    .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#526984;font-size:13px}
+    main{padding:54px 0 88px}.intro{max-width:760px;margin-bottom:34px}.intro h2{font-size:26px;letter-spacing:-.6px;margin:0 0 8px}.intro p{margin:0;color:var(--muted)}
+    .contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .chapter{display:flex;gap:17px;align-items:flex-start;padding:21px 22px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:transform .18s,border-color .18s,box-shadow .18s}
+    .chapter:hover{transform:translateY(-2px);border-color:#b9d6f3;box-shadow:0 10px 24px #1c4f7a0d}
+    .number{flex:0 0 36px;height:36px;border-radius:10px;background:#eaf3fd;color:var(--blue);display:grid;place-items:center;font-size:13px;font-weight:750}
+    .chapter h3{font-size:16px;margin:0 0 4px}.chapter p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+    .chapter .arrow{margin-left:auto;color:var(--blue);font-size:20px;padding-left:8px}
+    .footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}.footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    @media(max-width:680px){.container{width:min(100% - 32px,1080px)}.hero{padding:56px 0 48px}.contents{grid-template-columns:1fr}main{padding-top:40px}.top-note{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="container"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><span class="top-note">PRODUCT DOCUMENTATION</span></div></header>
+  <section class="hero"><div class="container">
+    <div class="eyebrow">Official documentation</div>
+    <h1>CALIBROs<br>User Manual</h1>
+    <p class="lead">Everything you need to design, run, debug and understand your web tests with CALIBROs.</p>
+    <div class="hero-meta"><span>📘 User guide</span><span>⌘ WebTest workflow</span><span>◈ YAML reference</span></div>
+  </div></section>
+  <main class="container">
+    <section class="intro"><h2>Table of contents</h2><p>Choose a topic to explore the CALIBROs user manual. This guide will grow as the product documentation is completed.</p></section>
+    <nav class="contents" aria-label="Table of contents">
+      <a class="chapter" href="introduction/"><span class="number">01</span><span><h3>Introduction</h3><p>What CALIBROs is and how its components fit together.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="installation/"><span class="number">02</span><span><h3>Installation</h3><p>Prerequisites, setup and first configuration.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="getting-started/"><span class="number">03</span><span><h3>Getting Started</h3><p>Create and run your first WebTest.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="webtest-designer/"><span class="number">04</span><span><h3>WebTest Designer</h3><p>Understand the editor and the WebTest project workflow.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="browser-recording/"><span class="number">05</span><span><h3>Browser Recording</h3><p>Capture browser activity and turn it into a WebTest.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="http-requests/"><span class="number">06</span><span><h3>HTTP Requests</h3><p>Configure requests, headers, bodies and response handling.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="variables-context/"><span class="number">07</span><span><h3>Variables &amp; Context</h3><p>Extract, store and reuse values during execution.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="data-sources/"><span class="number">08</span><span><h3>Data Sources</h3><p>Feed test data into WebTests, including CSV data.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="nested-webtests/"><span class="number">09</span><span><h3>Nested WebTests</h3><p>Compose reusable WebTests and pass input bindings.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="debugging/"><span class="number">10</span><span><h3>Debugging</h3><p>Use breakpoints and inspect execution step by step.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="request-inspector/"><span class="number">11</span><span><h3>Request Inspector</h3><p>Inspect requests, responses, context and generated YAML.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="yaml-reference/"><span class="number">12</span><span><h3>YAML Reference</h3><p>Explore the WebTest YAML structure and supported steps.</p></span><span class="arrow">→</span></a>
+      <a class="chapter" href="troubleshooting/"><span class="number">13</span><span><h3>Troubleshooting</h3><p>Find explanations for common issues and execution errors.</p></span><span class="arrow">→</span></a>
+    </nav>
+  </main>
+  <footer class="footer"><div class="container"><span>© GaaM Soft</span><span>CALIBROs User Manual</span></div></footer>
+</body>
+</html>
