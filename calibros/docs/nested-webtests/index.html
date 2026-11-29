@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Compose reusable CALIBROs WebTests and pass values between parent and nested WebTests.">
+  <title>Nested WebTests | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a class="active" href="../nested-webtests/" aria-current="page">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../data-sources/">Data Sources</a> &nbsp;›&nbsp; Nested WebTests</div>
+      <div class="eyebrow">Chapter 09</div>
+      <h1>Nested WebTests</h1>
+      <p class="lead">A WebTest can execute another WebTest as one of its steps. This lets you split a scenario into smaller, reusable files—for example, keeping authentication separate from the business workflow that requires an authenticated session.</p>
+
+      <div class="callout">
+        <strong>Compose scenarios without duplicating steps.</strong>
+        <p>Use a <code>webtest</code> step to call another WebTest file, and use <code>bindings</code> to provide values to the called WebTest.</p>
+      </div>
+
+      <h2>Organize the WebTest files</h2>
+      <p>For example, a project can keep a parent WebTest and its reusable authentication WebTest in a <code>webtests</code> folder:</p>
+      <pre>project/
+├── data/
+│   └── login.csv
+└── webtests/
+    └── secure/
+        ├── datasource-login.webtest.yaml
+        └── secure-login.webtest.yaml</pre>
+      <p>The paths used by the <code>webtest</code> step are resolved from the WebTest package directory. In this example, the path to the child file is <code>webtests/secure/secure-login.webtest.yaml</code>.</p>
+
+      <h2>Call another WebTest</h2>
+      <p>Add a <code>webtest</code> step to the parent WebTest's <code>steps</code> list. The value is the path of the WebTest definition to execute.</p>
+      <pre>version: 1
+name: Secure workflow
+
+steps:
+  - webtest: webtests/secure/secure-login.webtest.yaml</pre>
+      <p>When execution reaches this step, CALIBROs loads and executes the referenced WebTest. The parent continues only after the nested WebTest has completed successfully; a failure is reported through the parent execution.</p>
+
+      <h2>Pass values with bindings</h2>
+      <p>Use the optional <code>bindings</code> mapping to map values from the caller's context to parameters in the nested WebTest. The expressions on the right-hand side are evaluated in the caller's context.</p>
+      <pre>steps:
+  - webtest: webtests/secure/secure-login.webtest.yaml
+    bindings:
+      user: ${{utenti.username}}
+      password: ${{utenti.password}}</pre>
+      <p>In this example, the parent supplies two values. Inside the called WebTest, they are available as <code>{{user}}</code> and <code>{{password}}</code>.</p>
+
+      <h2>Use the values in the nested WebTest</h2>
+      <p>The nested WebTest can reference the bound parameters in its requests in the same way as other context variables:</p>
+      <pre>version: 1
+name: Secure login
+
+context:
+  user: test-user
+  password: test-password
+
+steps:
+  - request:
+      name: Submit credentials
+      method: POST
+      url: https://example.test/authenticate
+      headers:
+        Content-Type: application/x-www-form-urlencoded
+      body:
+        raw: username={{user}}&amp;password={{password}}</pre>
+      <p>The <code>context</code> section can provide default values for the nested WebTest. Values explicitly supplied through <code>bindings</code> take precedence over those defaults.</p>
+
+      <h2>Combine nested WebTests with a CSV data source</h2>
+      <p>A useful pattern is to keep the data source in the parent WebTest and pass the current row's values into the authentication WebTest. This keeps credential selection separate from the login implementation.</p>
+      <p>Parent WebTest:</p>
+      <pre>version: 1
+name: Login using CSV accounts
+
+data:
+  utenti:
+    type: csv
+    connectionString: /data/login.csv
+    access: sequential
+
+steps:
+  - webtest: webtests/secure/secure-login.webtest.yaml
+    bindings:
+      user: ${{utenti.username}}
+      password: ${{utenti.password}}</pre>
+      <p>The parent owns the <code>utenti</code> data source. The nested WebTest receives the selected username and password as parameters named <code>user</code> and <code>password</code>.</p>
+      <p>The nested WebTest runs with an isolated parameter scope, while sharing the virtual user, data-source rows and HTTP executor/session with its caller. This means the nested test can use the caller's current data-source row without declaring the same source again.</p>
+
+      <h2>Understand context and execution scope</h2>
+      <ul>
+        <li><strong>Parameters are scoped.</strong> The nested WebTest receives its own parameter scope. Caller parameters are copied into it, and the nested WebTest's declared context supplies defaults for parameters that are not already present.</li>
+        <li><strong>Bindings override defaults.</strong> Explicit bindings are evaluated against the caller's context and take precedence over values already present in the nested context.</li>
+        <li><strong>Data sources are shared.</strong> The nested WebTest can access the data-source rows available to the caller.</li>
+        <li><strong>The HTTP session is shared.</strong> The nested execution uses the same virtual user and HTTP executor/session, which is important for workflows such as login followed by authenticated requests.</li>
+      </ul>
+
+      <h2>Keep WebTests focused and reusable</h2>
+      <p>Nested WebTests are useful when a sequence has a clear responsibility and can be reused by multiple scenarios—for example, login, establishing a session, or completing a common setup flow. Keep each file focused, give its inputs clear names, and use bindings to make dependencies explicit.</p>
+
+      <div class="next"><a href="../data-sources/"><small>Previous chapter</small><strong>← Data Sources</strong></a><a href="../debugging/"><small>Next chapter</small><strong>Debugging →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>

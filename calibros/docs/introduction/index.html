@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Introduction to CALIBROs: understand the platform, its main components and the WebTest workflow.">
+  <title>Introduction | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--surface:#fff;--bg:#f5f8fc;--sidebar:276px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}
+    .nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}
+    .side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    .side-nav .group{margin-top:24px}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}
+    .breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}
+    h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 38px}
+    .callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}
+    p{margin:0 0 16px;color:#425872}ul{padding-left:22px;margin:10px 0 22px;color:#425872}li{padding:3px 0}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 28px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 19px}.card p{font-size:14px;margin:0;color:var(--muted)}
+    .workflow{counter-reset:flow;display:grid;gap:12px;margin:20px 0 28px}
+    .flow-item{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:15px 17px}
+    .flow-number{flex:0 0 30px;height:30px;border-radius:9px;background:#eaf3fd;color:var(--blue);font-weight:750;display:grid;place-items:center;font-size:13px}
+    .flow-item p{margin:0;font-size:14px;color:var(--muted)}
+    .next{display:flex;justify-content:flex-end;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}
+    .next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:230px}
+    .next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav .group{margin:0}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}.cards{grid-template-columns:1fr}h1{letter-spacing:-1.3px}.lead{font-size:17px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a class="active" href="../introduction/" aria-current="page">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; Introduction</div>
+      <div class="eyebrow">Chapter 01</div>
+      <h1>Introduction</h1>
+      <p class="lead">CALIBROs is a web testing and load testing platform designed to help developers create, execute, inspect and debug realistic WebTests — and use those tests as the foundation for load testing.</p>
+
+      <div class="callout">
+        <strong>Know Your Limits Before Your Users Do.</strong>
+        <p>CALIBROs brings WebTest design and debugging together with the ability to execute tests under load, helping teams understand how their applications behave before real users experience problems.</p>
+      </div>
+
+      <h2>What is CALIBROs?</h2>
+      <p>CALIBROs provides a development workflow for describing web interactions as reusable tests. A WebTest represents a sequence of actions and checks against a web application. It can include HTTP requests, response validation, value extraction, context variables, data-driven input and calls to other WebTests.</p>
+      <p>WebTests are described using YAML, making their structure readable, reviewable and suitable for version control. The CALIBROs tooling helps you create and work with those definitions rather than requiring you to manage every detail manually.</p>
+
+      <h2>One workflow, from development to load testing</h2>
+      <div class="cards">
+        <article class="card"><h3>Design in Visual Studio Code</h3><p>Use the CALIBROs extension to create and edit WebTests in your development workspace.</p></article>
+        <article class="card"><h3>Record browser activity</h3><p>Capture interactions in a browser and use the recorded traffic as a starting point for a WebTest.</p></article>
+        <article class="card"><h3>Run and debug</h3><p>Execute WebTests, inspect requests and responses, examine runtime context and troubleshoot individual steps.</p></article>
+        <article class="card"><h3>Execute under load</h3><p>Use the execution components to run load-test scenarios with workloads distributed across agents.</p></article>
+      </div>
+
+      <h2>Main components</h2>
+      <p>CALIBROs is made up of components that support different stages of the workflow:</p>
+      <ul>
+        <li><strong>Visual Studio Code extension</strong> — the developer-facing environment for designing, recording, running and debugging WebTests.</li>
+        <li><strong>Host</strong> — the runtime process used by the extension to execute WebTests and communicate execution information back to the editor.</li>
+        <li><strong>CLI</strong> — a command-line entry point for running tests outside the interactive editor workflow, including automated environments.</li>
+        <li><strong>Controller</strong> — coordinates load-test execution and communicates with the connected agents.</li>
+        <li><strong>Agents</strong> — execute assigned workload on the machines where they run. Multiple agents can participate in a distributed load test.</li>
+      </ul>
+      <p>The exact components you use depend on the task. When authoring and debugging a WebTest, you will primarily work in Visual Studio Code. When running load tests, the CLI, Controller and Agents provide the execution workflow.</p>
+
+      <h2>How a WebTest workflow fits together</h2>
+      <div class="workflow">
+        <div class="flow-item"><span class="flow-number">1</span><div><h3>Create or record</h3><p>Start a WebTest by writing its YAML definition or recording browser activity.</p></div></div>
+        <div class="flow-item"><span class="flow-number">2</span><div><h3>Configure the scenario</h3><p>Add requests, validations, extracted values, variables and data sources to represent the application flow.</p></div></div>
+        <div class="flow-item"><span class="flow-number">3</span><div><h3>Run and inspect</h3><p>Execute the WebTest and use debugging tools and the Request Inspector to understand its behaviour.</p></div></div>
+        <div class="flow-item"><span class="flow-number">4</span><div><h3>Use it in a load test</h3><p>Once the scenario is ready, use it as part of a load-test execution workflow.</p></div></div>
+      </div>
+
+      <h2>Who is this manual for?</h2>
+      <p>This manual is intended for developers, test engineers and technical teams who want to create and maintain WebTests, investigate application behaviour and prepare scenarios for load testing. Familiarity with HTTP and YAML is useful, but the chapters explain the CALIBROs-specific concepts and workflows as they are introduced.</p>
+
+      <h2>How to use this manual</h2>
+      <p>If you are new to CALIBROs, continue with <strong>Create New Project</strong> and then follow <strong>Getting Started</strong> to build your first WebTest. If you already have a project, choose the chapter that matches the task you want to perform. The YAML Reference provides a focused reference for the WebTest definition format.</p>
+
+      <div class="next"><a href="../create-new-project/"><small>Next chapter</small><strong>Create New Project →</strong></a></div>
+      <footer><span>© GaaM Soft</span> &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>

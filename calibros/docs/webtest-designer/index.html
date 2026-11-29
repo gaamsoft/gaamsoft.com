@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Learn how to work with WebTest files and the CALIBROs WebTest Designer in Visual Studio Code.">
+  <title>WebTest Designer | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    .steps{display:grid;gap:13px;margin:20px 0 28px}.step{display:flex;gap:15px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px 19px}.num{flex:0 0 32px;height:32px;border-radius:9px;background:#eaf3fd;color:var(--blue);font-weight:750;display:grid;place-items:center}.step p{margin:0;color:var(--muted);font-size:14px}.step h3{margin:1px 0 5px}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a class="active" href="../webtest-designer/" aria-current="page">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../getting-started/">Getting Started</a> &nbsp;›&nbsp; WebTest Designer</div>
+      <div class="eyebrow">Chapter 04</div>
+      <h1>WebTest Designer</h1>
+      <p class="lead">The WebTest Designer is the workspace where you create and maintain the YAML scenarios that CALIBROs executes. This chapter introduces the core concepts for organizing and editing those definitions.</p>
+
+      <div class="callout">
+        <strong>WebTests are the building blocks of your test scenarios.</strong>
+        <p>A WebTest describes a sequence of actions, such as HTTP requests and other supported steps. Keep each scenario focused and organize related files so they are easy to reuse and maintain.</p>
+      </div>
+
+      <h2>Work with WebTest files</h2>
+      <p>WebTest definitions are stored as YAML files in your project. You can use the Visual Studio Code editor to create, open and edit them. A project may contain one WebTest or many, grouped into folders according to application features, user journeys or test responsibilities.</p>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><h3>Open a WebTest</h3><p>Open an existing WebTest YAML file from the Explorer, or create a new YAML file in the folder where you keep your scenarios.</p></div></div>
+        <div class="step"><span class="num">2</span><div><h3>Describe the scenario</h3><p>Define the sequence of steps that make up the scenario. Use the supported step types and their YAML properties to express the behavior you want to test.</p></div></div>
+        <div class="step"><span class="num">3</span><div><h3>Save and validate</h3><p>Save your changes and review any validation feedback provided by the editor or CALIBROs tooling. Resolve syntax and configuration issues before running the test.</p></div></div>
+        <div class="step"><span class="num">4</span><div><h3>Execute and inspect</h3><p>Run the WebTest and use the execution output and Request Inspector to understand what happened at each stage.</p></div></div>
+      </div>
+
+      <h2>Understand the step-based structure</h2>
+      <p>A WebTest is organized as a sequence of steps. Each item in the sequence identifies the kind of operation to perform. For example, a request step describes an HTTP request:</p>
+      <pre><code>steps:
+  - request:
+      method: GET
+      url: https://example.com/</code></pre>
+      <p>This short example illustrates the general structure only. Refer to the HTTP Requests and YAML Reference chapters for the complete syntax and supported options.</p>
+
+      <h2>Keep scenarios maintainable</h2>
+      <ul>
+        <li>Give WebTest files and folders names that describe the scenario or user journey.</li>
+        <li>Keep individual scenarios focused on a clear purpose.</li>
+        <li>Move reusable flows into separate WebTests when that makes the project easier to maintain.</li>
+        <li>Keep supporting files, such as test data, in clearly named project folders.</li>
+        <li>Use source control to review and share changes to WebTest definitions.</li>
+      </ul>
+
+      <h2>Explore the next topics</h2>
+      <p>The following chapters cover specific parts of the WebTest authoring workflow, including browser recording, HTTP request configuration, variables and context, and data sources.</p>
+
+      <div class="next"><a href="../getting-started/"><small>Previous chapter</small><strong>← Getting Started</strong></a><a href="../browser-recording/"><small>Next chapter</small><strong>Browser Recording →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>

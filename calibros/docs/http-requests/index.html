@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Configure HTTP requests in CALIBROs WebTests, including methods, URLs, headers, request bodies and response handling.">
+  <title>HTTP Requests | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    .steps{display:grid;gap:13px;margin:20px 0 28px}.step{display:flex;gap:15px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px 19px}.num{flex:0 0 32px;height:32px;border-radius:9px;background:#eaf3fd;color:var(--blue);font-weight:750;display:grid;place-items:center}.step p{margin:0;color:var(--muted);font-size:14px}.step h3{margin:1px 0 5px}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a class="active" href="../http-requests/" aria-current="page">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../browser-recording/">Browser Recording</a> &nbsp;›&nbsp; HTTP Requests</div>
+      <div class="eyebrow">Chapter 06</div>
+      <h1>HTTP Requests</h1>
+      <p class="lead">HTTP request steps are the core building blocks of most WebTests. They let you reproduce the calls made by an application, control the data sent to the server and inspect the responses returned during execution.</p>
+
+      <div class="callout">
+        <strong>Model the HTTP exchange you need to test.</strong>
+        <p>Each request should represent a meaningful interaction in your scenario. Start with the method and URL, then add the headers, body and response handling required by the target application.</p>
+      </div>
+
+      <h2>Define a request step</h2>
+      <p>A request step is declared in the WebTest sequence using the <code>request</code> step key. At a minimum, specify the HTTP method and destination URL.</p>
+      <pre><code>steps:
+  - request:
+      method: GET
+      url: https://example.com/</code></pre>
+      <p>The example sends a GET request to the specified endpoint. Add the other request properties as required by the application and by the supported WebTest YAML schema.</p>
+
+      <h2>Choose the HTTP method</h2>
+      <p>The method communicates the kind of operation the client is asking the server to perform. Common methods include:</p>
+      <ul>
+        <li><strong>GET</strong> — retrieve a resource or representation.</li>
+        <li><strong>POST</strong> — submit data or initiate an operation.</li>
+        <li><strong>PUT</strong> — create or replace a resource at a known target.</li>
+        <li><strong>PATCH</strong> — apply a partial update.</li>
+        <li><strong>DELETE</strong> — request removal of a resource.</li>
+      </ul>
+      <p>Use the method expected by the endpoint. Reproducing the correct method is important because servers may handle different methods with different authentication, validation and application logic.</p>
+
+      <h2>Configure the destination and request headers</h2>
+      <p>The URL identifies the endpoint that receives the request. Headers provide additional information about the request, such as the content type, accepted response formats or application-specific values.</p>
+      <p>When reproducing a browser workflow, compare the recorded request with the request your WebTest sends. Pay particular attention to authentication and session-related headers, cookies, content negotiation and values that may change between sessions.</p>
+
+      <h2>Send request data</h2>
+      <p>Some operations require a request body, for example when submitting a form or sending JSON to an API. The body format must match what the endpoint expects. Also ensure that the relevant content-type header describes the submitted representation.</p>
+      <p>For requests captured through Browser Recording, use the recorded traffic as a reference, then remove or replace values that are specific to the recording session.</p>
+
+      <h2>Understand redirects</h2>
+      <p>HTTP responses in the 3xx range can direct the client to another URL. Whether a redirect is followed affects the response observed by the WebTest: the final response may differ from the response returned by the first endpoint.</p>
+      <p>When investigating a difference between browser behavior and WebTest execution, check the redirect response, the <code>Location</code> header and the request's redirect-following configuration. Decide whether the scenario should follow the redirect or inspect the intermediate response itself.</p>
+
+      <h2>Work with the response</h2>
+      <p>A request produces a response that you can inspect and use in subsequent steps. During test design, check at least the status code and, where relevant, response headers and body content.</p>
+      <ul>
+        <li>Use extraction rules to save response values in the WebTest context.</li>
+        <li>Use validation rules to assert expected response characteristics.</li>
+        <li>Reuse extracted values in later requests when the application workflow requires them.</li>
+      </ul>
+      <p>For example, a status-code extraction rule can make the returned status available to later steps, while a header validation can check that a response contains an expected header value. Consult the YAML Reference for the exact syntax supported by your version.</p>
+
+      <h2>Debug and inspect requests</h2>
+      <p>If a request does not behave as expected, compare the outgoing request with the browser recording and inspect the returned response. Check the URL, method, headers, body, cookies, redirects and dynamic values before changing the scenario.</p>
+      <p>The Request Inspector provides a focused view of request and response details. The Debugging chapter explains how to pause execution and investigate a WebTest step by step.</p>
+
+      <div class="callout">
+        <strong>Do not blindly copy every recorded header.</strong>
+        <p>Some headers are generated by the browser or depend on the current session. Keep the values required by the server, and let CALIBROs manage runtime-specific values where appropriate.</p>
+      </div>
+
+      <h2>Continue with context and validation</h2>
+      <p>HTTP requests become more powerful when they can exchange values. Continue with Variables &amp; Context to learn how to extract and reuse dynamic data across a WebTest.</p>
+
+      <div class="next"><a href="../browser-recording/"><small>Previous chapter</small><strong>← Browser Recording</strong></a><a href="../variables-context/"><small>Next chapter</small><strong>Variables &amp; Context →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
