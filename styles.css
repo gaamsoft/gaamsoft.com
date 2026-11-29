@@ -2,3 +2,34 @@
 @media(max-width:1000px){.hero-art{right:-170px;opacity:.65}.hero-content{max-width:540px}.hero{min-height:650px}.intro-grid{gap:5%}.intro h2,.approach h2{font-size:41px}.product-copy{padding-left:42px}.products-panel{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.site-header{height:70px;padding:0 22px}.menu-toggle{display:flex;flex-direction:column;gap:5px;border:0;background:none;padding:10px}.menu-toggle span{width:22px;height:2px;background:#243c5a}.navigation{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:22px;box-shadow:0 15px 25px #193c6015;flex-direction:column;align-items:stretch;gap:20px}.navigation.open{display:flex}.navigation .nav-contact{text-align:center}.hero{min-height:720px;padding:95px 25px 75px;align-items:flex-start}.hero-content{margin:0}.hero h1{font-size:54px;letter-spacing:-3px}.hero-copy{font-size:15px;max-width:460px}.hero-art{width:360px;height:360px;top:365px;right:50%;transform:translateX(50%);opacity:.82}.orbit-a{width:330px;height:175px}.orbit-b{width:290px;height:290px}.art-core{width:160px;height:160px}.core-mark{font-size:83px}.card-code{top:55px;right:-2px}.card-secure{bottom:55px;left:-5px}.float-card{padding:10px}.float-card strong{font-size:9px}.float-card small{font-size:7px}.hero-bottom{left:25px;right:25px;bottom:20px;font-size:7px;letter-spacing:1px}.scroll-cue{display:none}.section-wrap{padding-left:25px;padding-right:25px}.intro{padding-top:80px;padding-bottom:85px}.intro-grid,.approach-grid{grid-template-columns:1fr;gap:25px}.intro h2,.approach h2{font-size:39px}.intro-text{padding-top:0}.expertise-section{padding:80px 0}.section-heading{display:block;margin-bottom:30px}.section-heading h2{font-size:42px}.section-heading p{margin-top:15px}.service-grid{grid-template-columns:1fr;gap:12px}.service-card{min-height:230px}.products{padding-top:80px;padding-bottom:85px}.products-panel{grid-template-columns:1fr}.product-copy{padding:42px 28px 15px}.product-copy h2{font-size:38px}.product-visual{min-height:290px}.product-window{width:78%;height:220px}.approach{padding-bottom:85px}.contact-section{padding:80px 22px}.contact-inner h2{font-size:43px;letter-spacing:-2px}.site-footer{padding:25px;flex-wrap:wrap;justify-content:center;text-align:center}.site-footer>span:nth-child(2){width:100%;order:3}.footer-brand{margin-right:auto}.site-footer>span:last-child{font-size:9px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+/* CALIBROs product feature */
+.calibros-panel{background:linear-gradient(115deg,#10213d,#173c69 65%,#126b9a)}
+.calibros-panel .product-copy h2 span{background:linear-gradient(100deg,#67c9f3,#8be5ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calibros-designers{display:grid;gap:12px;margin:25px 0 8px;max-width:390px}
+.calibros-designers>div{display:flex;flex-direction:column;gap:4px;padding-left:13px;border-left:2px solid #35b9e3}
+.calibros-designers b{font:700 12px Manrope,sans-serif;color:#fff}
+.calibros-designers span{font-size:11px;line-height:1.5;color:#b8c9dd}
+.calibros-screen{display:block;width:min(560px,94%);height:auto;aspect-ratio:16/9;object-fit:cover;position:relative;z-index:1;border:1px solid #ffffff70;border-radius:12px;background:#f7faff;box-shadow:0 30px 70px #06162a70;transform:rotate(-4deg) translateY(8px)}
+.calibros-screen-top{height:42px;display:flex;align-items:center;gap:9px;padding:0 14px;background:#fff;border-bottom:1px solid #e6edf5;color:#30435e;font:700 11px Manrope,sans-serif}
+.calibros-screen-top>i{width:7px;height:7px;border-radius:50%;background:#d5dfeb}
+.calibros-screen-top>i:first-of-type{margin-left:auto}
+.calibros-vscode-mark{display:grid;place-items:center;width:23px;height:23px;border-radius:6px;background:#e5f4ff;color:#0878e8;font-size:15px}
+.calibros-screen-body{display:flex;min-height:233px}
+.calibros-rail{width:43px;display:flex;flex-direction:column;align-items:center;gap:20px;padding:16px 0;background:#edf3fa;color:#8195ad;font-size:13px}
+.calibros-rail b{color:#168be6}
+.calibros-workspace{flex:1;padding:17px 15px}
+.calibros-workspace>small{display:block;margin-bottom:12px;color:#91a2b8;font-size:8px;font-weight:700;letter-spacing:1.3px}
+.calibros-tool{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:5px;color:#64758c;font-size:10px}
+.calibros-tool b{font-size:13px;color:#168be6}
+.calibros-tool.active{background:#e5f2ff;color:#23486e}
+.calibros-editor{margin-top:13px;padding:13px;background:#fff;border:1px solid #e7edf5;border-radius:6px}
+.editor-line{height:5px;margin-bottom:8px;border-radius:4px;background:#dfe9f4}
+.editor-line.wide{width:78%;background:#9fc8ed}
+.editor-line.medium{width:58%}
+.editor-line.short{width:34%}
+.editor-code{display:flex;gap:7px;margin:11px 0}
+.editor-code i{height:5px;width:25px;border-radius:4px;background:#42b9d8}
+.editor-code i:nth-child(2){width:44px;background:#8b9fe6}
+.editor-code i:nth-child(3){width:31px;background:#a5c9e8}
+.calibros-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#20a8d34a,transparent 67%);right:0;top:-15px}
+@media(max-width:700px){.calibros-panel{grid-template-columns:1fr}.calibros-panel .product-copy{padding:42px 28px 15px}.calibros-panel .product-copy h2{font-size:38px}.calibros-visual{min-height:300px}.calibros-screen{width:83%;transform:rotate(-3deg)}}
