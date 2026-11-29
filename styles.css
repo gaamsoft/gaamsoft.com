@@ -33,3 +33,9 @@
 .editor-code i:nth-child(3){width:31px;background:#a5c9e8}
 .calibros-glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#20a8d34a,transparent 67%);right:0;top:-15px}
 @media(max-width:700px){.calibros-panel{grid-template-columns:1fr}.calibros-panel .product-copy{padding:42px 28px 15px}.calibros-panel .product-copy h2{font-size:38px}.calibros-visual{min-height:300px}.calibros-screen{width:83%;transform:rotate(-3deg)}}
+
+/* CALIBROs product actions */
+.calibros-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
+.calibros-actions .button{margin-top:0}
+.button-guide{background:transparent;color:#fff;border:1px solid #6f91b5}
+.button-guide:hover{background:#ffffff14;box-shadow:0 10px 24px #06162a35}
