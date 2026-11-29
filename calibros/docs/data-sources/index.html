@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Use CSV data sources in CALIBROs WebTests to supply test credentials and other data at runtime.">
+  <title>Data Sources | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a class="active" href="../data-sources/" aria-current="page">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../variables-context/">Variables &amp; Context</a> &nbsp;›&nbsp; Data Sources</div>
+      <div class="eyebrow">Chapter 08</div>
+      <h1>Data Sources</h1>
+      <p class="lead">Data sources let a WebTest obtain values from an external data file instead of embedding every value in the YAML. This is especially useful for authentication scenarios, where each execution can use a different test account.</p>
+
+      <div class="callout">
+        <strong>Keep test data separate from the WebTest logic.</strong>
+        <p>Define the data source once, then reference its columns wherever the scenario needs a username, password or other input value.</p>
+      </div>
+
+      <h2>Prepare a CSV file</h2>
+      <p>For this example, create a file named <code>login.csv</code> in the project's <code>data</code> folder. The first row contains the column names; each following row represents one test account.</p>
+      <pre>username,password
+alice@example.test,TestPassword-A1
+bob@example.test,TestPassword-B2
+charlie@example.test,TestPassword-C3</pre>
+      <p>The column names become the field names that the WebTest can reference. The example uses fictional credentials for test environments only.</p>
+
+      <h2>Declare the data source in YAML</h2>
+      <p>Use the top-level <code>data</code> section to declare a named data source. The name <code>utenti</code> is an identifier that you choose; the provider type and file path tell CALIBROs how to read the data.</p>
+      <pre>version: 1
+name: CSV Login Example
+
+data:
+  utenti:
+    type: csv
+    connectionString: /data/login.csv
+    access: sequential
+
+steps:
+  - request:
+      name: Sign in
+      method: POST
+      url: https://example.test/authenticate
+      headers:
+        Content-Type: application/x-www-form-urlencoded
+      body:
+        raw: username=${{utenti.username}}&amp;password=${{utenti.password}}</pre>
+      <p>In this example, <code>type: csv</code> selects the CSV provider. The connection string points to <code>login.csv</code> inside the packaged <code>data</code> directory. Keep the file in the project's <code>data</code> folder so it is included with the WebTest package.</p>
+
+      <h2>Reference CSV columns</h2>
+      <p>Use the expression <code>${{sourceName.columnName}}</code> to read a field from the current data row. For the source declared above:</p>
+      <ul>
+        <li><code>${{utenti.username}}</code> returns the value in the <code>username</code> column.</li>
+        <li><code>${{utenti.password}}</code> returns the value in the <code>password</code> column.</li>
+      </ul>
+      <p>These expressions can be used in request URLs, headers and bodies, as required by the target application. They can also be passed as bindings when calling a nested WebTest.</p>
+
+      <h2>Choose how rows are accessed</h2>
+      <p>The <code>access</code> setting controls how the CSV provider selects rows:</p>
+      <ul>
+        <li><strong><code>sequential</code></strong> — reads rows in order and starts again from the first row after reaching the end.</li>
+        <li><strong><code>random</code></strong> — selects a random row; the same row may be selected more than once.</li>
+        <li><strong><code>unique</code></strong> — returns each row once. After all rows have been consumed, no further row is returned.</li>
+      </ul>
+      <p>For repeatable credential rotation, <code>sequential</code> is a useful starting point. Use <code>unique</code> when a row must not be reused during that data-source session.</p>
+
+      <h2>Configure CSV options</h2>
+      <p>The CSV provider supports optional settings under <code>options</code>. For example, to read a semicolon-separated file:</p>
+      <pre>data:
+  utenti:
+    type: csv
+    connectionString: /data/login.csv
+    access: sequential
+    options:
+      delimiter: ";"
+      encoding: utf-8
+      hasHeader: true</pre>
+      <ul>
+        <li><code>delimiter</code> sets the field separator. The default is a comma.</li>
+        <li><code>encoding</code> selects the text encoding. The default is UTF-8.</li>
+        <li><code>hasHeader</code> indicates whether the first record contains column names. The default is <code>true</code>.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Security: use dedicated test credentials.</strong>
+        <p>Never place production usernames or passwords in a sample file or commit real secrets to source control. Use disposable accounts with limited permissions, and protect the CSV file according to your team's security policies.</p>
+      </div>
+
+      <h2>Run the WebTest with data</h2>
+      <p>Run the WebTest from CALIBROs as you normally would. The data source supplies values when the execution reaches steps that reference its columns. To run once for each available data row, select the <code>onePerDataSourceRow</code> run mode in the WebTest run configuration. The alternative <code>fixedRunCount</code> mode runs the configured number of iterations and obtains data according to the provider's access mode.</p>
+
+      <h2>Continue with reusable WebTests</h2>
+      <p>Data from a parent WebTest can be passed into a nested WebTest through bindings. Continue with Nested WebTests to learn how to compose scenarios and pass values between them.</p>
+
+      <div class="next"><a href="../variables-context/"><small>Previous chapter</small><strong>← Variables &amp; Context</strong></a><a href="../nested-webtests/"><small>Next chapter</small><strong>Nested WebTests →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
