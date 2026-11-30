@@ -51,346 +51,266 @@
       </nav>
     </aside>
     <main>
-      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../request-inspector/">Request Inspector</a> &nbsp;›&nbsp; YAML Reference</div>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; YAML Reference</div>
       <div class="eyebrow">Chapter 12</div>
       <h1>YAML Reference</h1>
-      <p class="lead">A reference to the CALIBROs WebTest YAML format: document settings, context, data sources, HTTP requests, control-flow steps, nested tests, plugins, extraction and validation rules.</p>
+      <p class="lead">Complete reference to the two YAML formats defined by the CALIBROs JSON Schemas: WebTest definitions and LoadTest configurations.</p>
 
       <div class="callout">
-        <strong>Format version</strong>
-        <p>WebTest files use <code>version: 1</code>. The current loader accepts the 1.x format and requires the <code>version</code> field. The root YAML document must be a mapping.</p>
+        <strong>Schema-based reference</strong>
+        <p>This chapter documents the fields, types, allowed values, required properties and structural constraints declared by the schemas. Schema validation describes the accepted document structure; it does not, by itself, guarantee that every declared feature is implemented or available at runtime.</p>
       </div>
 
-      <h2>Document structure</h2>
-      <p>The following example shows the main sections available at the root of a WebTest file. Include only the sections needed by your test.</p>
-      <pre>version: 1
-name: Account sign-in
-description: Authenticate a user
-baseUrl: https://example.test
+      <h2>Two different YAML formats</h2>
+      <p>CALIBROs defines two separate YAML documents. A <strong>WebTest</strong> describes the HTTP workflow and its steps. A <strong>LoadTest</strong> describes how WebTests are combined and executed under a load profile.</p>
+      <ul>
+        <li><a href="#webtest-yaml">WebTest YAML</a> — <code>*.webtest.yaml</code></li>
+        <li><a href="#loadtest-yaml">LoadTest YAML</a> — load-test configuration</li>
+      </ul>
+      <p>Official schemas: <a href="https://github.com/gaamsoft/CALIBROs/blob/main/src/CALIBROs.VSCode.Extension/schemas/webtest.schema.json">webtest.schema.json</a> · <a href="https://github.com/gaamsoft/CALIBROs/blob/main/src/CALIBROs.VSCode.Extension/schemas/loadtest.schema.json">loadtest.schema.json</a>. Both schemas use JSON Schema Draft 7.</p>
 
-defaults:
-  timeoutSec: 30
-  followRedirects: false
-  httpVersion: "1.1"
-  encoding: utf-8
-  parseDependentRequests: true
-  cache: simulated
-  headers:
-    Accept: application/json
+      <hr>
+      <h2 id="webtest-yaml">Part 1 — WebTest YAML</h2>
+      <p>The WebTest schema is titled <code>CALIBROs WebTest</code>. The root document must be an object and <code>version</code> is the only required root property. The version accepts an integer or string matching the schema's version-1 pattern.</p>
 
-context:
-  Environment: test
-
-data:
-  users:
-    type: csv
-    connectionString: /data/users.csv
-    access: sequential
-
-credentials:
-  api:
-    type: basic
-    user: api-user
-    password: secret
-
-clientCertificate:
-  path: certificates/client.pfx
-  password: secret
-
-proxy:
-  url: http://proxy.example.test:8080
-  bypass:
-    - localhost
-    - 127.0.0.1
-
-plugins:
-  webTest: []
-  webTestRequest: []
-
-steps:
-  - request:
-      name: Get account
-      method: GET
-      url: /account</pre>
-
-      <h2>Root properties</h2>
-      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody>
-        <tr><td><code>version</code></td><td>Required format version. The current loader supports major version 1.</td></tr>
-        <tr><td><code>name</code></td><td>WebTest name.</td></tr>
-        <tr><td><code>description</code></td><td>Optional description.</td></tr>
-        <tr><td><code>baseUrl</code></td><td>Optional base URL for request URLs.</td></tr>
-        <tr><td><code>defaults</code></td><td>Default HTTP behavior and headers for requests.</td></tr>
-        <tr><td><code>context</code></td><td>Initial context variables, represented as key/value pairs.</td></tr>
-        <tr><td><code>data</code></td><td>Named data-source definitions.</td></tr>
-        <tr><td><code>credentials</code></td><td>Named credential definitions.</td></tr>
-        <tr><td><code>clientCertificate</code></td><td>Optional client certificate path and password.</td></tr>
-        <tr><td><code>proxy</code></td><td>Optional proxy URL and bypass list.</td></tr>
-        <tr><td><code>plugins</code></td><td>WebTest-wide plugin registrations.</td></tr>
-        <tr><td><code>steps</code></td><td>Ordered list of WebTest steps.</td></tr>
+      <h3>Root properties</h3>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type / structure</th><th>Schema constraints</th></tr></thead><tbody>
+        <tr><td><code>version</code></td><td>integer or string</td><td>Required. String values must match <code>^1(\.|$)</code>.</td></tr>
+        <tr><td><code>name</code></td><td>string</td><td>Optional.</td></tr>
+        <tr><td><code>description</code></td><td>string</td><td>Optional.</td></tr>
+        <tr><td><code>baseUrl</code></td><td>string</td><td>Optional.</td></tr>
+        <tr><td><code>defaults</code></td><td>object</td><td>See <a href="#webtest-defaults">Defaults</a>.</td></tr>
+        <tr><td><code>context</code></td><td>string-keyed map</td><td>Values may be string, number, integer, boolean or null.</td></tr>
+        <tr><td><code>data</code></td><td>map of data-source definitions</td><td>Each value follows the <code>dataSource</code> definition.</td></tr>
+        <tr><td><code>credentials</code></td><td>map of credential definitions</td><td>Each value follows the <code>credential</code> definition.</td></tr>
+        <tr><td><code>clientCertificate</code></td><td>object</td><td>See <a href="#webtest-certificate">Client certificate</a>.</td></tr>
+        <tr><td><code>proxy</code></td><td>object</td><td>See <a href="#webtest-proxy">Proxy</a>.</td></tr>
+        <tr><td><code>plugins</code></td><td>object</td><td>Only <code>webTest</code> and <code>webTestRequest</code> are allowed.</td></tr>
+        <tr><td><code>steps</code></td><td>array of step objects</td><td>Each item must match one of the step forms below.</td></tr>
       </tbody></table></div>
 
-      <h2>Defaults</h2>
-      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Default</th><th>Description</th></tr></thead><tbody>
-        <tr><td><code>timeoutSec</code></td><td><code>60</code></td><td>Request timeout in seconds.</td></tr>
-        <tr><td><code>followRedirects</code></td><td><code>false</code></td><td>Whether HTTP redirects are followed by default. A request can override this value.</td></tr>
-        <tr><td><code>httpVersion</code></td><td><code>"1.1"</code></td><td>HTTP version setting.</td></tr>
-        <tr><td><code>encoding</code></td><td><code>utf-8</code></td><td>Request/response text encoding setting.</td></tr>
-        <tr><td><code>parseDependentRequests</code></td><td><code>true</code></td><td>Whether dependent requests are parsed by default.</td></tr>
-        <tr><td><code>cache</code></td><td><code>simulated</code></td><td>Cache behavior setting.</td></tr>
-        <tr><td><code>headers</code></td><td>Empty map</td><td>Default HTTP headers. Request-level headers take precedence for matching names.</td></tr>
+      <h3 id="webtest-defaults">Defaults</h3>
+      <p><code>defaults</code> is an object. All its properties are optional; additional properties are not allowed.</p>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Constraints / allowed values</th></tr></thead><tbody>
+        <tr><td><code>timeoutSec</code></td><td>integer</td><td>Minimum: <code>1</code>.</td></tr>
+        <tr><td><code>followRedirects</code></td><td>boolean</td><td></td></tr>
+        <tr><td><code>httpVersion</code></td><td>string</td><td><code>1.0</code>, <code>1.1</code>, <code>2</code>.</td></tr>
+        <tr><td><code>encoding</code></td><td>string</td><td></td></tr>
+        <tr><td><code>parseDependentRequests</code></td><td>boolean</td><td></td></tr>
+        <tr><td><code>cache</code></td><td>string</td><td><code>simulated</code>, <code>none</code>.</td></tr>
+        <tr><td><code>headers</code></td><td>string-keyed map</td><td>Each header value must be a string.</td></tr>
       </tbody></table></div>
 
-      <h2>Context and variable syntax</h2>
-      <p>Use <code>context</code> to initialize named values. Extraction rules can add values to the context while the WebTest runs.</p>
-      <pre>context:
-  UserId: "42"
-
-steps:
-  - request:
-      name: Load profile
-      url: /users/{{UserId}}
-      extract:
-        - type: statusCode
-          name: ProfileStatus</pre>
-      <p>Context variables use the <code>{{VariableName}}</code> form. Data-source values use the distinct <code>${{source.column}}</code> form; for example, <code>${{users.username}}</code>.</p>
-
-      <h2>Data sources</h2>
-      <pre>data:
-  users:
-    type: csv
-    connectionString: /data/users.csv
-    access: sequential
-    options:
-      delimiter: ","</pre>
-      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody>
-        <tr><td><code>type</code></td><td>Provider type. The default is <code>csv</code>.</td></tr>
-        <tr><td><code>connectionString</code></td><td>Provider connection string; for CSV this identifies the data file.</td></tr>
-        <tr><td><code>access</code></td><td>Row access mode: <code>sequential</code> (default), <code>random</code> or <code>unique</code>.</td></tr>
-        <tr><td><code>options</code></td><td>Optional provider-specific key/value options.</td></tr>
+      <h3>Data sources</h3>
+      <p><code>data</code> is a map whose keys are data-source names. Each data-source object may contain only these properties:</p>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Allowed values / meaning</th></tr></thead><tbody>
+        <tr><td><code>type</code></td><td>string</td><td><code>csv</code>, <code>sqlserver</code>, <code>excel</code>.</td></tr>
+        <tr><td><code>access</code></td><td>string</td><td><code>sequential</code>, <code>random</code>, <code>unique</code>.</td></tr>
+        <tr><td><code>connectionString</code></td><td>string</td><td></td></tr>
+        <tr><td><code>options</code></td><td>map</td><td>Values may be string, number, integer, boolean or null.</td></tr>
       </tbody></table></div>
-      <p>Reference a column using <code>${{users.username}}</code>. The data-source name is the key under <code>data</code>.</p>
+      <p>The schema does not declare any of these data-source properties as individually required.</p>
 
-      <h2>Step types</h2>
-      <p>The <code>steps</code> property is an ordered YAML sequence. Each item is a mapping with a step discriminator such as <code>request</code>, <code>code</code>, <code>coderequest</code>, <code>transaction</code>, <code>if</code>, <code>while</code>, <code>loop</code>, <code>webtest</code> or <code>call</code>.</p>
+      <h3>Credentials</h3>
+      <p><code>credentials</code> is a named map. Each credential object may contain:</p>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Allowed values / constraints</th></tr></thead><tbody>
+        <tr><td><code>type</code></td><td>string</td><td><code>basic</code>, <code>ntlm</code>, <code>negotiate</code>.</td></tr>
+        <tr><td><code>user</code></td><td>string</td><td></td></tr>
+        <tr><td><code>password</code></td><td>string</td><td></td></tr>
+      </tbody></table></div>
+      <p>No property is individually required by this definition; additional properties are not allowed.</p>
 
-      <h3>HTTP request</h3>
-      <pre>steps:
-  - request:
-      name: Sign in
-      id: sign-in
-      method: POST
-      url: /login
-      headers:
-        Content-Type: application/json
-      body:
-        json:
-          username: ${{users.username}}
-          password: ${{users.password}}
-      dependentRequests: auto
-      followRedirects: false
-      thinkTime: 500
-      expectedStatus: 200
-      ignoreHttpStatusCode: false
-      extract: []
-      validate: []
-      plugins: []</pre>
-      <p><code>url</code> is required. If omitted, <code>method</code> defaults to <code>GET</code>; <code>name</code> defaults to the URL. The optional request properties shown above are parsed by the current loader.</p>
-      <div class="table-wrap"><table><thead><tr><th>Request property</th><th>Description</th></tr></thead><tbody>
-        <tr><td><code>name</code></td><td>Display name of the request.</td></tr>
-        <tr><td><code>id</code></td><td>Optional request identifier.</td></tr>
-        <tr><td><code>method</code>, <code>url</code></td><td>HTTP method and target URL; URL is required.</td></tr>
-        <tr><td><code>headers</code></td><td>Request-specific headers.</td></tr>
-        <tr><td><code>body</code></td><td>Request body definition (see below).</td></tr>
-        <tr><td><code>dependentRequests</code></td><td>Dependent-request setting; defaults to <code>auto</code>.</td></tr>
-        <tr><td><code>followRedirects</code></td><td>Optional override of the default redirect setting.</td></tr>
-        <tr><td><code>thinkTime</code></td><td>Optional think-time value in milliseconds.</td></tr>
-        <tr><td><code>expectedStatus</code></td><td>Optional expected HTTP status code.</td></tr>
-        <tr><td><code>ignoreHttpStatusCode</code></td><td>Optional flag to ignore HTTP status-code failure handling.</td></tr>
-        <tr><td><code>extract</code>, <code>validate</code></td><td>Extraction and validation rule lists.</td></tr>
-        <tr><td><code>plugins</code></td><td>Request-specific plugin list.</td></tr>
+      <h3 id="webtest-certificate">Client certificate</h3>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Constraint</th></tr></thead><tbody>
+        <tr><td><code>path</code></td><td>string</td><td>Required.</td></tr>
+        <tr><td><code>password</code></td><td>string</td><td>Optional.</td></tr>
+      </tbody></table></div>
+      <p>Additional properties are not allowed.</p>
+
+      <h3 id="webtest-proxy">Proxy</h3>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Constraint</th></tr></thead><tbody>
+        <tr><td><code>url</code></td><td>string</td><td>Required.</td></tr>
+        <tr><td><code>bypass</code></td><td>array of strings</td><td>Optional.</td></tr>
+      </tbody></table></div>
+      <p>Additional properties are not allowed.</p>
+
+      <h3>Plugins</h3>
+      <p>The root <code>plugins</code> object accepts only the following optional properties:</p>
+      <ul><li><code>webTest</code> — plugin list.</li><li><code>webTestRequest</code> — plugin list.</li></ul>
+      <p>Each plugin entry requires <code>name</code> (string). It may also contain <code>params</code>, a map whose values may be string, number, integer, boolean or null. Additional properties on a plugin entry are not allowed. The same plugin-entry structure is used for request-level plugins; a request-level entry may specify either <code>name</code> or <code>type</code> (alias for name), and may include <code>params</code>.</p>
+
+      <h3>Steps</h3>
+      <p><code>steps</code> is an ordered array. Every item must match one of the following alternatives defined by the schema.</p>
+
+      <h4>HTTP request — <code>request</code></h4>
+      <p>The request step wraps a <code>request</code> object. Its allowed properties are:</p>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Constraints / notes in schema</th></tr></thead><tbody>
+        <tr><td><code>name</code></td><td>string</td><td></td></tr>
+        <tr><td><code>id</code></td><td>string</td><td></td></tr>
+        <tr><td><code>method</code></td><td>string</td><td>Schema default: <code>GET</code>.</td></tr>
+        <tr><td><code>url</code></td><td>string</td><td></td></tr>
+        <tr><td><code>headers</code></td><td>string-keyed map</td><td>Header values are strings.</td></tr>
+        <tr><td><code>dependentRequests</code></td><td>string</td><td></td></tr>
+        <tr><td><code>followRedirects</code></td><td>boolean</td><td>Overrides the WebTest default for this request.</td></tr>
+        <tr><td><code>thinkTime</code></td><td>integer</td><td>Minimum: <code>0</code>.</td></tr>
+        <tr><td><code>expectedStatus</code></td><td>integer</td><td>Minimum: <code>0</code>. When omitted or 0, the schema description says the default 2xx/3xx success check applies.</td></tr>
+        <tr><td><code>ignoreHttpStatusCode</code></td><td>boolean</td><td>Schema default: <code>false</code>; disables automatic HTTP status validation.</td></tr>
+        <tr><td><code>extract</code></td><td>array</td><td>Extraction rules; see below.</td></tr>
+        <tr><td><code>validate</code></td><td>array</td><td>Validation rules; see below.</td></tr>
+        <tr><td><code>body</code></td><td>object</td><td>One of the body forms described below.</td></tr>
+        <tr><td><code>plugins</code></td><td>array</td><td>Request plugin entries.</td></tr>
+      </tbody></table></div>
+      <p>The request object does not declare any required properties and does not allow additional properties.</p>
+
+      <h4>Request body</h4>
+      <p>The <code>body</code> object must contain exactly one of these forms:</p>
+      <ul>
+        <li><code>form</code>: map with string, number, integer, boolean or null values.</li>
+        <li><code>raw</code>: string.</li>
+        <li><code>json</code>: any JSON value.</li>
+        <li><code>xml</code>: string.</li>
+        <li><code>file</code>: string.</li>
+        <li><code>multipart</code>: array of parts. Each part requires <code>name</code> (string) and may contain <code>value</code>, <code>file</code>, <code>fileName</code> and <code>contentType</code> (all strings). Additional part properties are not allowed.</li>
+      </ul>
+
+      <h4>Extraction rules</h4>
+      <p>Every extraction rule requires <code>name</code> (non-empty string) and <code>type</code>. The schema supports these built-in types and their declared properties:</p>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Additional properties defined by schema</th></tr></thead><tbody>
+        <tr><td><code>regex</code></td><td><code>pattern</code>, <code>group</code>, <code>ignoreCase</code>, <code>rule</code></td></tr>
+        <tr><td><code>text</code></td><td><code>start</code>, <code>end</code>, <code>ignoreCase</code>, <code>rule</code></td></tr>
+        <tr><td><code>attribute</code></td><td><code>tag</code>, <code>attribute</code>, <code>matchAttribute</code>, <code>matchValue</code>, <code>index</code>, <code>rule</code></td></tr>
+        <tr><td><code>hidden</code></td><td><code>field</code>, <code>index</code>, <code>rule</code></td></tr>
+        <tr><td><code>formField</code></td><td><code>field</code>, <code>index</code>, <code>rule</code></td></tr>
+        <tr><td><code>header</code></td><td><code>header</code>, <code>rule</code></td></tr>
+        <tr><td><code>statusCode</code></td><td><code>rule</code></td></tr>
+      </tbody></table></div>
+      <p>All built-in extraction rules may also contain <code>required</code> (boolean) and <code>level</code> (<code>low</code>, <code>medium</code>, <code>high</code>). Property types are: <code>pattern</code>, <code>start</code>, <code>end</code>, <code>tag</code>, <code>attribute</code>, <code>matchAttribute</code>, <code>matchValue</code>, <code>field</code>, <code>header</code>, <code>rule</code> are strings; <code>group</code> accepts integer or string; <code>index</code> accepts integer or string; <code>ignoreCase</code> accepts boolean or string.</p>
+      <p>The <code>custom</code> extraction form requires <code>type: custom</code> and <code>name</code>; it may contain <code>required</code>, <code>level</code> and <code>rule</code>. Unlike built-in rules, this custom form allows additional properties.</p>
+
+      <h4>Validation rules</h4>
+      <p>Every validation rule requires <code>type</code>. The built-in types and their rule-specific properties are:</p>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Additional properties defined by schema</th></tr></thead><tbody>
+        <tr><td><code>status</code></td><td><code>expected</code>, <code>value</code>, <code>rule</code></td></tr>
+        <tr><td><code>textContains</code></td><td><code>expected</code>, <code>value</code>, <code>ignoreCase</code>, <code>rule</code></td></tr>
+        <tr><td><code>maxTimeMs</code></td><td><code>expected</code>, <code>value</code>, <code>rule</code></td></tr>
+        <tr><td><code>responseUrl</code></td><td><code>expected</code>, <code>value</code>, <code>ignoreQuery</code>, <code>rule</code></td></tr>
+        <tr><td><code>formField</code></td><td><code>expected</code>, <code>value</code>, <code>ignoreCase</code>, <code>name</code>, <code>rule</code></td></tr>
+        <tr><td><code>tagRequired</code></td><td><code>tag</code>, <code>minOccurrences</code>, <code>rule</code></td></tr>
+        <tr><td><code>attributeRequired</code></td><td><code>tag</code>, <code>attribute</code>, <code>rule</code></td></tr>
+        <tr><td><code>header</code></td><td><code>header</code>, <code>expected</code>, <code>value</code>, <code>rule</code></td></tr>
+      </tbody></table></div>
+      <p>Built-in validation rules may also contain <code>level</code> (<code>low</code>, <code>medium</code>, <code>high</code>) and <code>required</code> (boolean). <code>expected</code> accepts integer or string; <code>value</code> accepts string, number or integer; <code>ignoreCase</code> and <code>ignoreQuery</code> accept boolean or string; <code>minOccurrences</code> accepts integer or string. The custom form uses <code>type: custom</code> and may contain <code>name</code>, <code>required</code>, <code>level</code> and <code>rule</code>; it allows additional properties.</p>
+
+      <h4>Other step forms</h4>
+      <div class="table-wrap"><table><thead><tr><th>Step key</th><th>Required structure</th><th>Optional properties / constraints</th></tr></thead><tbody>
+        <tr><td><code>transaction</code></td><td>Object requiring <code>name</code> (string) and <code>steps</code> (array of steps).</td><td>No additional properties.</td></tr>
+        <tr><td><code>if</code></td><td>Requires <code>if</code> (string) and <code>then</code> (array of steps).</td><td><code>else</code> (array of steps); no additional properties.</td></tr>
+        <tr><td><code>loop</code></td><td>Object requiring <code>for</code> (integer or string) and <code>steps</code> (array of steps).</td><td><code>name</code> (string); no additional properties.</td></tr>
+        <tr><td><code>while</code></td><td>Object requiring non-empty <code>condition</code> (string) and <code>steps</code> (non-empty array of steps).</td><td>No additional properties.</td></tr>
+        <tr><td><code>webtest</code></td><td>Non-empty string path of another WebTest definition.</td><td><code>bindings</code>: map of values; expressions are resolved in the caller context. No additional properties.</td></tr>
+        <tr><td><code>call</code></td><td>String identifying another WebTest file.</td><td><code>params</code>: string-keyed map. No additional properties.</td></tr>
+        <tr><td><code>code</code></td><td>String.</td><td>No additional properties.</td></tr>
+        <tr><td><code>coderequest</code></td><td>Non-empty string public CodeRequest class name.</td><td><code>name</code>, <code>args</code>, <code>dependentRequests</code>, <code>followRedirects</code>, <code>thinkTime</code>, <code>expectedStatus</code>, <code>ignoreHttpStatusCode</code>, <code>extract</code>, <code>validate</code>, <code>plugins</code>. No additional properties.</td></tr>
+      </tbody></table></div>
+      <p>For <code>coderequest</code>, <code>args</code> is a string-keyed map; <code>thinkTime</code> and <code>expectedStatus</code> are integers with minimum 0; <code>ignoreHttpStatusCode</code> and <code>followRedirects</code> are booleans. Extraction, validation and plugin properties use the same definitions as the HTTP request step.</p>
+
+      <hr>
+      <h2 id="loadtest-yaml">Part 2 — LoadTest YAML</h2>
+      <p>The LoadTest schema is titled <code>CALIBROs LoadTest</code>. The root document must be an object and requires <code>version</code>, <code>loadPattern</code>, <code>testMixModel</code>, <code>testMix</code> and <code>runSettings</code>. The version is integer <code>1</code>.</p>
+
+      <h3>Root properties</h3>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type / structure</th><th>Required / constraints</th></tr></thead><tbody>
+        <tr><td><code>version</code></td><td>integer</td><td>Required; constant value <code>1</code>.</td></tr>
+        <tr><td><code>thinkTime</code></td><td>object</td><td>Optional; see Think time.</td></tr>
+        <tr><td><code>loadPattern</code></td><td>one of three objects</td><td>Required; see Load patterns.</td></tr>
+        <tr><td><code>testMixModel</code></td><td>object</td><td>Required; <code>type</code> is required.</td></tr>
+        <tr><td><code>testMix</code></td><td>array</td><td>Required; at least one entry.</td></tr>
+        <tr><td><code>networkProfiles</code></td><td>array of network profiles</td><td>Optional.</td></tr>
+        <tr><td><code>networkMix</code></td><td>array</td><td>Optional; if present, at least one entry.</td></tr>
+        <tr><td><code>browserProfiles</code></td><td>array of browser profiles</td><td>Optional.</td></tr>
+        <tr><td><code>browserMix</code></td><td>array</td><td>Optional; if present, at least one entry.</td></tr>
+        <tr><td><code>runSettings</code></td><td>object</td><td>Required; see Run settings.</td></tr>
+        <tr><td><code>context</code></td><td>map</td><td>Optional; values may be string, number, boolean or null.</td></tr>
       </tbody></table></div>
 
-      <h4>Request body forms</h4>
-      <pre>body:
-  raw: "plain text"
+      <h3>Think time</h3>
+      <p><code>thinkTime</code> may contain only:</p>
+      <ul><li><code>profile</code>: <code>recorded</code>, <code>normalDistribution</code> or <code>none</code> (schema default: <code>recorded</code>).</li><li><code>betweenIterations</code>: number greater than or equal to 0; delay between iterations in seconds.</li></ul>
 
-body:
-  json:
-    orderId: 123
-    enabled: true
+      <h3>Load patterns</h3>
+      <p><code>loadPattern</code> must match exactly one of these alternatives:</p>
+      <h4>Constant</h4>
+      <pre>loadPattern:
+  type: constant
+  users: 20</pre>
+      <p>Requires <code>type: constant</code> and <code>users</code> (integer ≥ 1). No additional properties.</p>
+      <h4>Step</h4>
+      <pre>loadPattern:
+  type: step
+  initialUsers: 5
+  stepDuration: 30
+  stepUsers: 5
+  maximumUsers: 50</pre>
+      <p>Requires <code>type: step</code>, <code>initialUsers</code> (integer ≥ 1), <code>stepDuration</code> (number &gt; 0, seconds), <code>stepUsers</code> (integer ≥ 1) and <code>maximumUsers</code> (integer ≥ 1). No additional properties.</p>
+      <h4>Goal-based</h4>
+      <pre>loadPattern:
+  type: goalBased
+  minimumUsers: 1
+  maximumUsers: 100
+  goals:
+    - metric: cpu
+      target: 70</pre>
+      <p>Requires <code>type: goalBased</code>, <code>minimumUsers</code> and <code>maximumUsers</code> (integers ≥ 1), and a non-empty <code>goals</code> array. Each goal requires <code>metric: cpu</code> and <code>target</code> (number from 0 to 100). <strong>Important:</strong> the schema explicitly marks this structure as reserved for a future implementation requiring Monitoring Agent metrics. Its presence in the schema is not confirmation of runtime availability.</p>
 
-body:
-  xml: "&lt;order&gt;&lt;id&gt;123&lt;/id&gt;&lt;/order&gt;"
+      <h3>Test mix model</h3>
+      <p><code>testMixModel</code> requires <code>type</code>, with one of these values:</p>
+      <ul><li><code>totalTests</code> (schema default).</li><li><code>virtualUsers</code>.</li><li><code>userPace</code>.</li><li><code>sequential</code>.</li></ul>
+      <p>No additional properties are allowed.</p>
 
-body:
-  form:
-    username: demo
-    remember: "true"
-
-body:
-  file: /data/upload.bin
-
-body:
-  multipart:
-    - name: description
-      value: Sample upload
-    - name: document
-      file: /data/document.pdf
-      fileName: document.pdf
-      contentType: application/pdf</pre>
-      <p>The loader recognizes <code>raw</code>, <code>json</code>, <code>xml</code>, <code>form</code>, <code>file</code> and <code>multipart</code> body forms.</p>
-
-      <h3>Transactions</h3>
-      <pre>steps:
-  - transaction:
-      name: Checkout
-      steps:
-        - request:
-            name: Create order
-            method: POST
-            url: /orders
-        - request:
-            name: Confirm order
-            method: POST
-            url: /orders/confirm</pre>
-      <p>A transaction groups an ordered list of child steps under a name.</p>
-
-      <h3>Conditional execution: if</h3>
-      <pre>steps:
-  - if: "{{ProfileStatus}} == '200'"
-    then:
-      - request:
-          name: Load private area
-          url: /private
-    else:
-      - request:
-          name: Return to sign in
-          url: /login</pre>
-      <p>The <code>if</code> value is a condition expression. The <code>then</code> and <code>else</code> properties contain step lists.</p>
-
-      <h3>While loop</h3>
-      <pre>steps:
-  - while:
-      condition: "{{MorePages}} == 'true'"
-      steps:
-        - request:
-            name: Load next page
-            url: /items?page={{Page}}</pre>
-      <p><code>while</code> is a mapping with a non-empty <code>condition</code> and a <code>steps</code> list.</p>
-
-      <h3>Fixed-count loop</h3>
-      <pre>steps:
-  - loop:
-      name: Repeat check
-      for: "3"
-      steps:
-        - request:
-            name: Check status
-            url: /health</pre>
-      <p><code>for</code> is required and must resolve to a non-negative integer. The child steps are executed that many times.</p>
-
-      <h3>Nested WebTest</h3>
-      <pre>steps:
-  - webtest: webtests/auth/login.webtest.yaml
-    bindings:
-      username: ${{users.username}}
-      password: ${{users.password}}</pre>
-      <p><code>webtest</code> identifies the referenced WebTest file. Optional <code>bindings</code> is a map of values passed to the nested WebTest.</p>
-
-      <h3>Call a WebTest file</h3>
-      <pre>steps:
-  - call: webtests/common/cleanup.webtest.yaml
-    params:
-      environment: test</pre>
-      <p><code>call</code> identifies the file to call; optional <code>params</code> is a key/value map passed to it. This is a separate step form from <code>webtest</code>.</p>
-
-      <h3>Code step</h3>
-      <pre>steps:
-  - code: scripts/prepare.csx</pre>
-      <p>The <code>code</code> value identifies the code file to execute.</p>
-
-      <h3>Code request</h3>
-      <pre>steps:
-  - coderequest: MyCompany.Tests.CreateOrder
-    name: Create order
-    args:
-      customerId: ${{users.customerId}}
-    expectedStatus: 201
-    extract: []
-    validate: []</pre>
-      <p><code>coderequest</code> identifies the C# class to execute. Optional <code>args</code> is a map of string arguments. The loader also accepts request-like settings including <code>name</code>, <code>dependentRequests</code>, <code>followRedirects</code>, <code>thinkTime</code>, <code>expectedStatus</code>, <code>ignoreHttpStatusCode</code>, <code>extract</code>, <code>validate</code> and <code>plugins</code>.</p>
-
-      <h2>Extraction and validation rules</h2>
-      <p>Rules are declared as lists under a request's <code>extract</code> or <code>validate</code> property. Every rule requires <code>type</code>. An extraction rule also requires <code>name</code>, which is the context variable populated by the extraction.</p>
-      <pre>extract:
-  - type: statusCode
-    name: LoginStatus
-  - type: header
-    name: RedirectLocation
-    header: Location
-
-validate:
-  - type: header
-    header: Location
-    expected: /dashboard
-    level: high</pre>
-      <h3>Built-in extraction types</h3>
-      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th></tr></thead><tbody>
-        <tr><td><code>statusCode</code></td><td>Extracts the HTTP response status code.</td></tr>
-        <tr><td><code>header</code></td><td>Extracts a response header.</td></tr>
-        <tr><td><code>regex</code></td><td>Extracts a value using a regular expression.</td></tr>
-        <tr><td><code>text</code></td><td>Extracts text from the response.</td></tr>
-        <tr><td><code>attribute</code></td><td>Extracts an HTML element attribute.</td></tr>
-        <tr><td><code>hidden</code></td><td>Extracts a hidden form field.</td></tr>
-        <tr><td><code>formField</code></td><td>Extracts a form field value.</td></tr>
+      <h3>Test mix</h3>
+      <p><code>testMix</code> contains at least one entry. Every entry requires <code>webTest</code>, a non-empty string path to a WebTest YAML file relative to the LoadTest package. Optional <code>bindings</code> maps WebTest context variables to LoadTest context variables or literal values; each value may be string, number or boolean.</p>
+      <p>The required property for each entry depends on <code>testMixModel.type</code>:</p>
+      <div class="table-wrap"><table><thead><tr><th>Model</th><th>Required per-entry property</th><th>Not allowed</th></tr></thead><tbody>
+        <tr><td><code>totalTests</code></td><td><code>percentage</code> (number 0–100)</td><td><code>executionsPerHour</code></td></tr>
+        <tr><td><code>virtualUsers</code></td><td><code>percentage</code> (number 0–100)</td><td><code>executionsPerHour</code></td></tr>
+        <tr><td><code>userPace</code></td><td><code>executionsPerHour</code> (number &gt; 0)</td><td><code>percentage</code></td></tr>
+        <tr><td><code>sequential</code></td><td>Neither</td><td>Both <code>percentage</code> and <code>executionsPerHour</code></td></tr>
       </tbody></table></div>
-      <h3>Built-in validation types</h3>
-      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th></tr></thead><tbody>
-        <tr><td><code>status</code></td><td>Validates the response status.</td></tr>
-        <tr><td><code>textContains</code></td><td>Checks for text in the response.</td></tr>
-        <tr><td><code>maxTimeMs</code></td><td>Checks a maximum response time in milliseconds.</td></tr>
-        <tr><td><code>responseUrl</code></td><td>Validates the response URL.</td></tr>
-        <tr><td><code>formField</code></td><td>Validates a form field.</td></tr>
-        <tr><td><code>tagRequired</code></td><td>Checks that a required HTML tag is present.</td></tr>
-        <tr><td><code>attributeRequired</code></td><td>Checks that a required HTML attribute is present.</td></tr>
-        <tr><td><code>header</code></td><td>Validates a response header.</td></tr>
+
+      <h3>Network profiles and mix</h3>
+      <p>Each <code>networkProfiles</code> entry requires <code>name</code>, <code>downloadBandwidth</code>, <code>uploadBandwidth</code> and <code>latency</code>. Optional properties are <code>jitter</code> and <code>packetLoss</code>.</p>
+      <ul>
+        <li><code>downloadBandwidth</code> and <code>uploadBandwidth</code> are strings matching a numeric value followed by <code>bps</code>, <code>Kbps</code>, <code>Mbps</code> or <code>Gbps</code>.</li>
+        <li><code>latency</code> and <code>jitter</code> are numbers ≥ 0, in milliseconds.</li>
+        <li><code>packetLoss</code> is a number from 0 to 100 (percentage).</li>
+        <li>Custom profile names may not be <code>LAN</code>, <code>ADSL</code>, <code>3G</code>, <code>4G</code> or <code>5G</code>.</li>
+      </ul>
+      <p>Each <code>networkMix</code> entry requires <code>networkProfile</code> (non-empty string) and <code>percentage</code> (number 0–100). If present, the array must contain at least one entry.</p>
+
+      <h3>Browser profiles and mix</h3>
+      <p>Each <code>browserProfiles</code> entry requires <code>name</code> and <code>userAgent</code>, both non-empty strings. No additional properties are allowed.</p>
+      <p>Each <code>browserMix</code> entry requires <code>browserProfile</code> (non-empty string) and <code>percentage</code> (number 0–100). If present, the array must contain at least one entry.</p>
+
+      <h3 id="loadtest-run-settings">Run settings</h3>
+      <p><code>runSettings</code> requires <code>runMode</code> and allows only the properties below:</p>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Type</th><th>Constraints / meaning</th></tr></thead><tbody>
+        <tr><td><code>runMode</code></td><td>string</td><td><code>duration</code> or <code>iterations</code>. Required.</td></tr>
+        <tr><td><code>runDuration</code></td><td>number</td><td>Must be &gt; 0; duration in seconds.</td></tr>
+        <tr><td><code>runIterations</code></td><td>integer</td><td>Minimum: 1.</td></tr>
+        <tr><td><code>warmUpDuration</code></td><td>number</td><td>Minimum: 0; valid only with <code>runMode: duration</code>.</td></tr>
+        <tr><td><code>coolDownDuration</code></td><td>number</td><td>Minimum: 0.</td></tr>
+        <tr><td><code>sampleRate</code></td><td>number</td><td>Must be &gt; 0; schema default: 5 seconds.</td></tr>
+        <tr><td><code>validationLevel</code></td><td>string</td><td><code>Low</code>, <code>Medium</code>, <code>High</code>; schema default: <code>High</code>.</td></tr>
       </tbody></table></div>
-      <p>Validation rules support <code>level</code> values <code>low</code>, <code>medium</code> and <code>high</code>; the default is <code>low</code>. The optional <code>required</code> flag defaults to <code>false</code>. Rule-specific parameters are supplied as additional properties on the rule mapping.</p>
-      <p>The <code>custom</code> rule type can select a registered rule by setting its <code>rule</code> argument. Custom rules must be registered by the runtime or a plugin.</p>
+      <p>Conditional constraints:</p>
+      <ul><li>With <code>runMode: duration</code>, <code>runDuration</code> is required and <code>runIterations</code> is forbidden. <code>warmUpDuration</code> is allowed.</li><li>With <code>runMode: iterations</code>, <code>runIterations</code> is required; both <code>runDuration</code> and <code>warmUpDuration</code> are forbidden.</li></ul>
 
-      <h2>Plugins</h2>
-      <p>WebTest-wide plugins are declared under the root <code>plugins</code> mapping. Use <code>webTest</code> for WebTest plugins and <code>webTestRequest</code> for global request plugins.</p>
-      <pre>plugins:
-  webTest:
-    - name: MyCompany.TestLifecyclePlugin
-      params:
-        environment: test
-  webTestRequest:
-    - name: MyCompany.RequestPlugin
-      params:
-        trace: "true"</pre>
-      <p>Request-specific plugins are declared as a list under the request's <code>plugins</code> property. Each plugin entry accepts <code>name</code> (or <code>type</code>) and an optional <code>params</code> mapping.</p>
-
-      <h2>Credentials and network settings</h2>
-      <pre>credentials:
-  service:
-    type: basic
-    user: service-user
-    password: secret
-
-clientCertificate:
-  path: certificates/client.pfx
-  password: secret
-
-proxy:
-  url: http://proxy.example.test:8080
-  bypass:
-    - localhost</pre>
-      <p>Credential entries are named mappings with <code>type</code>, <code>user</code> and <code>password</code>. The client certificate accepts <code>path</code> and optional <code>password</code>. Proxy settings accept <code>url</code> and an optional <code>bypass</code> list.</p>
+      <h3>LoadTest context</h3>
+      <p>The optional root <code>context</code> map contains LoadTest context variables. Values may be string, number, boolean or null. The schema description says values are normally supplied externally by the CLI, Load Test Agent or API, and values declared here can be used as defaults.</p>
 
       <div class="callout">
-        <strong>Keep the reference aligned with the loader.</strong>
-        <p>This chapter describes the WebTest format parsed by the current CALIBROs Engine loader. Load-test configuration files are a different YAML format and are not covered by this reference.</p>
+        <strong>Schema is the structural contract</strong>
+        <p>Allowed fields and validation constraints in this chapter are taken from the two linked JSON Schema files. Runtime behavior, default values not explicitly declared by a schema, and implementation status must be verified separately in the CALIBROs application.</p>
       </div>
 
       <div class="next"><a href="../request-inspector/"><small>Previous chapter</small><strong>← Request Inspector</strong></a><a href="../troubleshooting/"><small>Next chapter</small><strong>Troubleshooting →</strong></a></div>
