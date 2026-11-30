@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Debug CALIBROs WebTests with breakpoints, execution events, context inspection and the .NET debugger.">
+  <title>Debugging | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand-lockup{display:flex;align-items:center;gap:12px}.brand-logo{display:block;width:148px;height:42px;object-fit:contain;object-position:left center}.brand-by{font-size:11px;color:#8292a8;letter-spacing:0;white-space:nowrap}.brand-by b{color:#526984;font-weight:700}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px;font-weight:650}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><div class="brand-lockup"><a class="brand" href="../" aria-label="CALIBROs documentation home"><img class="brand-logo" src="../../assets/Logo-CALIBROs.png" alt="CALIBROs"></a><a class="brand-by" href="https://gaamsoft.com/">by <b>GaaM Soft</b></a></div><span class="top-note">PRODUCT DOCUMENTATION</span></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a class="active" href="../debugging/" aria-current="page">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../nested-webtests/">Nested WebTests</a> &nbsp;›&nbsp; Debugging</div>
+      <div class="eyebrow">Chapter 10</div>
+      <h1>Debugging</h1>
+      <p class="lead">Debug a WebTest interactively in VS Code. Set breakpoints on steps, pause execution when a breakpoint is reached, inspect the current context and continue when you are ready.</p>
+
+      <div class="callout">
+        <strong>Debug mode is for functional investigation.</strong>
+        <p>A debug run executes a WebTest as a single-user functional test. Use normal run or load-test execution when you need performance or load measurements.</p>
+      </div>
+
+      <h2>Start a debug run</h2>
+      <ol>
+        <li>Open the <code>.webtest.yaml</code> file in the CALIBROs WebTest Designer.</li>
+        <li>Set one or more breakpoints on the steps you want to inspect.</li>
+        <li>Start the WebTest with the <strong>Debug</strong> action in the debug panel.</li>
+      </ol>
+      <p>CALIBROs builds the WebTest package and starts the Host execution in Debug mode. The extension sends the current breakpoint list to the Host when the run starts.</p>
+
+      <h2>Set and change breakpoints</h2>
+      <p>Use the breakpoint control associated with a step in the WebTest Designer to enable or disable a breakpoint. Breakpoints can be set on steps in the root WebTest and in referenced nested WebTests.</p>
+      <p>You do not have to stop and restart the run to change the breakpoint list. CALIBROs can send an updated list while execution is in progress, including while it is paused. The Engine checks the current list before each subsequent step.</p>
+      <div class="callout">
+        <strong>Changing a breakpoint does not resume a paused run.</strong>
+        <p>If execution is paused at a breakpoint, use <strong>Continue</strong> to resume it—even if you remove the breakpoint that caused the pause.</p>
+      </div>
+
+      <h2>Continue execution</h2>
+      <p>When a breakpoint is reached, the WebTest pauses before proceeding with the next part of the execution. Select <strong>Continue</strong> in the debug panel to let the test proceed until it completes, fails, is cancelled, or reaches another enabled breakpoint.</p>
+      <p>You can also stop a paused execution. Cancellation is handled while the WebTest is paused; you do not need to continue it first.</p>
+
+      <h2>Inspect the context</h2>
+      <p>When the debugger is paused, open <strong>Context Debug</strong> from the WebTest Designer to inspect the context snapshot available at that point in the execution. This is useful for checking values initialized in <code>context</code>, values produced by extraction rules, and data passed through nested WebTest bindings.</p>
+      <p>The debug panel also receives structured execution events. These events provide the information used by the CALIBROs debug and request-inspection views to follow the WebTest execution.</p>
+
+      <h2>Debug C# code and plugins</h2>
+      <p>For C# code-step and plugin debugging, CALIBROs can attach the VS Code .NET debugger to the running CALIBROs Host process. The Microsoft C# extension (<code>ms-dotnettools.csharp</code>) must be installed and available in VS Code.</p>
+      <p>When plugin assemblies are loaded with their Portable PDB files, the debugger can resolve sequence points against the original C# source. This lets you investigate code executed inside the Host process, in addition to inspecting the WebTest's YAML steps and runtime context.</p>
+
+      <h2>Understand the debug workflow</h2>
+      <ul>
+        <li><strong>WebTest breakpoints</strong> pause the WebTest execution at selected steps.</li>
+        <li><strong>Continue</strong> resumes a WebTest paused at a breakpoint.</li>
+        <li><strong>Context Debug</strong> displays the context snapshot when the debugger is paused.</li>
+        <li><strong>.NET debugging</strong> attaches the C# debugger to the Host process for source-level investigation of C# code and plugins.</li>
+      </ul>
+
+      <div class="next"><a href="../nested-webtests/"><small>Previous chapter</small><strong>← Nested WebTests</strong></a><a href="../request-inspector/"><small>Next chapter</small><strong>Request Inspector →</strong></a></div>
+      <footer>© <a href="https://gaamsoft.com/">GaaM Soft</a> &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
