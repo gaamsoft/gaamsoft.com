@@ -11,7 +11,7 @@
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
     a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
     .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
-    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .brand-lockup{display:flex;align-items:baseline;gap:10px}.brand{font-weight:800;letter-spacing:-1px;font-size:23px;color:#173b63}.brand span{background:linear-gradient(100deg,#0878e8,#25b9df);-webkit-background-clip:text;background-clip:text;color:transparent}.brand-by{font-size:11px;color:#8292a8;letter-spacing:0}.brand-by b{color:#526984;font-weight:700}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px;font-weight:650}
     .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr);min-height:calc(100vh - 66px)}
     aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}
     .nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
@@ -42,7 +42,7 @@
   </style>
 </head>
 <body>
-  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <header class="topbar"><div class="topbar-inner"><div class="brand-lockup"><a class="brand" href="../" aria-label="CALIBROs documentation home">CALIBRO<span>s</span></a><a class="brand-by" href="https://gaamsoft.com/">by <b>GaaM Soft</b></a></div><span class="top-note">PRODUCT DOCUMENTATION</span></div></header>
   <div class="layout">
     <aside aria-label="Manual navigation">
       <p class="nav-title">User manual</p>
@@ -111,7 +111,7 @@
       <p>If you are new to CALIBROs, continue with <strong>Create New Project</strong> and then follow <strong>Getting Started</strong> to build your first WebTest. If you already have a project, choose the chapter that matches the task you want to perform. The YAML Reference provides a focused reference for the WebTest definition format.</p>
 
       <div class="next"><a href="../create-new-project/"><small>Next chapter</small><strong>Create New Project →</strong></a></div>
-      <footer><span>© GaaM Soft</span> &nbsp;·&nbsp; CALIBROs User Manual</footer>
+      <footer><span>© <a href="https://gaamsoft.com/">GaaM Soft</a></span> &nbsp;·&nbsp; CALIBROs User Manual</footer>
     </main>
   </div>
 </body>
