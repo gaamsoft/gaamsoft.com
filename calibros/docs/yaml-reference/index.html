@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Reference for the CALIBROs WebTest YAML format, including settings, requests, control-flow steps, data sources, plugins and extraction and validation rules.">
+  <title>YAML Reference | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand-lockup{display:flex;align-items:center;gap:12px}.brand-logo{display:block;width:148px;height:42px;object-fit:contain;object-position:left center}.brand-by{font-size:11px;color:#8292a8;letter-spacing:0;white-space:nowrap}.brand-by b{color:#526984;font-weight:700}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px;font-weight:650}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:18px;margin:26px 0 8px}h4{font-size:15px;margin:18px 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:13px/1.75 Consolas,"Cascadia Code",monospace;color:#34516f;margin:14px 0 24px;white-space:pre}
+    .table-wrap{overflow-x:auto;margin:14px 0 24px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}th{background:#f1f6fc;color:#304e70;font-weight:700}td{color:#425872}td code{white-space:nowrap}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><div class="brand-lockup"><a class="brand" href="../" aria-label="CALIBROs documentation home"><img class="brand-logo" src="../../assets/Logo-CALIBROs.png" alt="CALIBROs"></a><a class="brand-by" href="https://gaamsoft.com/">by <b>GaaM Soft</b></a></div><span class="top-note">PRODUCT DOCUMENTATION</span></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a href="../variables-context/">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a class="active" href="../yaml-reference/" aria-current="page">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../request-inspector/">Request Inspector</a> &nbsp;›&nbsp; YAML Reference</div>
+      <div class="eyebrow">Chapter 12</div>
+      <h1>YAML Reference</h1>
+      <p class="lead">A reference to the CALIBROs WebTest YAML format: document settings, context, data sources, HTTP requests, control-flow steps, nested tests, plugins, extraction and validation rules.</p>
+
+      <div class="callout">
+        <strong>Format version</strong>
+        <p>WebTest files use <code>version: 1</code>. The current loader accepts the 1.x format and requires the <code>version</code> field. The root YAML document must be a mapping.</p>
+      </div>
+
+      <h2>Document structure</h2>
+      <p>The following example shows the main sections available at the root of a WebTest file. Include only the sections needed by your test.</p>
+      <pre>version: 1
+name: Account sign-in
+description: Authenticate a user
+baseUrl: https://example.test
+
+defaults:
+  timeoutSec: 30
+  followRedirects: false
+  httpVersion: "1.1"
+  encoding: utf-8
+  parseDependentRequests: true
+  cache: simulated
+  headers:
+    Accept: application/json
+
+context:
+  Environment: test
+
+data:
+  users:
+    type: csv
+    connectionString: /data/users.csv
+    access: sequential
+
+credentials:
+  api:
+    type: basic
+    user: api-user
+    password: secret
+
+clientCertificate:
+  path: certificates/client.pfx
+  password: secret
+
+proxy:
+  url: http://proxy.example.test:8080
+  bypass:
+    - localhost
+    - 127.0.0.1
+
+plugins:
+  webTest: []
+  webTestRequest: []
+
+steps:
+  - request:
+      name: Get account
+      method: GET
+      url: /account</pre>
+
+      <h2>Root properties</h2>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Meaning</th></tr></thead><tbody>
+        <tr><td><code>version</code></td><td>Required format version. The current loader supports major version 1.</td></tr>
+        <tr><td><code>name</code></td><td>WebTest name.</td></tr>
+        <tr><td><code>description</code></td><td>Optional description.</td></tr>
+        <tr><td><code>baseUrl</code></td><td>Optional base URL for request URLs.</td></tr>
+        <tr><td><code>defaults</code></td><td>Default HTTP behavior and headers for requests.</td></tr>
+        <tr><td><code>context</code></td><td>Initial context variables, represented as key/value pairs.</td></tr>
+        <tr><td><code>data</code></td><td>Named data-source definitions.</td></tr>
+        <tr><td><code>credentials</code></td><td>Named credential definitions.</td></tr>
+        <tr><td><code>clientCertificate</code></td><td>Optional client certificate path and password.</td></tr>
+        <tr><td><code>proxy</code></td><td>Optional proxy URL and bypass list.</td></tr>
+        <tr><td><code>plugins</code></td><td>WebTest-wide plugin registrations.</td></tr>
+        <tr><td><code>steps</code></td><td>Ordered list of WebTest steps.</td></tr>
+      </tbody></table></div>
+
+      <h2>Defaults</h2>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Default</th><th>Description</th></tr></thead><tbody>
+        <tr><td><code>timeoutSec</code></td><td><code>60</code></td><td>Request timeout in seconds.</td></tr>
+        <tr><td><code>followRedirects</code></td><td><code>false</code></td><td>Whether HTTP redirects are followed by default. A request can override this value.</td></tr>
+        <tr><td><code>httpVersion</code></td><td><code>"1.1"</code></td><td>HTTP version setting.</td></tr>
+        <tr><td><code>encoding</code></td><td><code>utf-8</code></td><td>Request/response text encoding setting.</td></tr>
+        <tr><td><code>parseDependentRequests</code></td><td><code>true</code></td><td>Whether dependent requests are parsed by default.</td></tr>
+        <tr><td><code>cache</code></td><td><code>simulated</code></td><td>Cache behavior setting.</td></tr>
+        <tr><td><code>headers</code></td><td>Empty map</td><td>Default HTTP headers. Request-level headers take precedence for matching names.</td></tr>
+      </tbody></table></div>
+
+      <h2>Context and variable syntax</h2>
+      <p>Use <code>context</code> to initialize named values. Extraction rules can add values to the context while the WebTest runs.</p>
+      <pre>context:
+  UserId: "42"
+
+steps:
+  - request:
+      name: Load profile
+      url: /users/{{UserId}}
+      extract:
+        - type: statusCode
+          name: ProfileStatus</pre>
+      <p>Context variables use the <code>{{VariableName}}</code> form. Data-source values use the distinct <code>${{source.column}}</code> form; for example, <code>${{users.username}}</code>.</p>
+
+      <h2>Data sources</h2>
+      <pre>data:
+  users:
+    type: csv
+    connectionString: /data/users.csv
+    access: sequential
+    options:
+      delimiter: ","</pre>
+      <div class="table-wrap"><table><thead><tr><th>Property</th><th>Description</th></tr></thead><tbody>
+        <tr><td><code>type</code></td><td>Provider type. The default is <code>csv</code>.</td></tr>
+        <tr><td><code>connectionString</code></td><td>Provider connection string; for CSV this identifies the data file.</td></tr>
+        <tr><td><code>access</code></td><td>Row access mode: <code>sequential</code> (default), <code>random</code> or <code>unique</code>.</td></tr>
+        <tr><td><code>options</code></td><td>Optional provider-specific key/value options.</td></tr>
+      </tbody></table></div>
+      <p>Reference a column using <code>${{users.username}}</code>. The data-source name is the key under <code>data</code>.</p>
+
+      <h2>Step types</h2>
+      <p>The <code>steps</code> property is an ordered YAML sequence. Each item is a mapping with a step discriminator such as <code>request</code>, <code>code</code>, <code>coderequest</code>, <code>transaction</code>, <code>if</code>, <code>while</code>, <code>loop</code>, <code>webtest</code> or <code>call</code>.</p>
+
+      <h3>HTTP request</h3>
+      <pre>steps:
+  - request:
+      name: Sign in
+      id: sign-in
+      method: POST
+      url: /login
+      headers:
+        Content-Type: application/json
+      body:
+        json:
+          username: ${{users.username}}
+          password: ${{users.password}}
+      dependentRequests: auto
+      followRedirects: false
+      thinkTime: 500
+      expectedStatus: 200
+      ignoreHttpStatusCode: false
+      extract: []
+      validate: []
+      plugins: []</pre>
+      <p><code>url</code> is required. If omitted, <code>method</code> defaults to <code>GET</code>; <code>name</code> defaults to the URL. The optional request properties shown above are parsed by the current loader.</p>
+      <div class="table-wrap"><table><thead><tr><th>Request property</th><th>Description</th></tr></thead><tbody>
+        <tr><td><code>name</code></td><td>Display name of the request.</td></tr>
+        <tr><td><code>id</code></td><td>Optional request identifier.</td></tr>
+        <tr><td><code>method</code>, <code>url</code></td><td>HTTP method and target URL; URL is required.</td></tr>
+        <tr><td><code>headers</code></td><td>Request-specific headers.</td></tr>
+        <tr><td><code>body</code></td><td>Request body definition (see below).</td></tr>
+        <tr><td><code>dependentRequests</code></td><td>Dependent-request setting; defaults to <code>auto</code>.</td></tr>
+        <tr><td><code>followRedirects</code></td><td>Optional override of the default redirect setting.</td></tr>
+        <tr><td><code>thinkTime</code></td><td>Optional think-time value in milliseconds.</td></tr>
+        <tr><td><code>expectedStatus</code></td><td>Optional expected HTTP status code.</td></tr>
+        <tr><td><code>ignoreHttpStatusCode</code></td><td>Optional flag to ignore HTTP status-code failure handling.</td></tr>
+        <tr><td><code>extract</code>, <code>validate</code></td><td>Extraction and validation rule lists.</td></tr>
+        <tr><td><code>plugins</code></td><td>Request-specific plugin list.</td></tr>
+      </tbody></table></div>
+
+      <h4>Request body forms</h4>
+      <pre>body:
+  raw: "plain text"
+
+body:
+  json:
+    orderId: 123
+    enabled: true
+
+body:
+  xml: "&lt;order&gt;&lt;id&gt;123&lt;/id&gt;&lt;/order&gt;"
+
+body:
+  form:
+    username: demo
+    remember: "true"
+
+body:
+  file: /data/upload.bin
+
+body:
+  multipart:
+    - name: description
+      value: Sample upload
+    - name: document
+      file: /data/document.pdf
+      fileName: document.pdf
+      contentType: application/pdf</pre>
+      <p>The loader recognizes <code>raw</code>, <code>json</code>, <code>xml</code>, <code>form</code>, <code>file</code> and <code>multipart</code> body forms.</p>
+
+      <h3>Transactions</h3>
+      <pre>steps:
+  - transaction:
+      name: Checkout
+      steps:
+        - request:
+            name: Create order
+            method: POST
+            url: /orders
+        - request:
+            name: Confirm order
+            method: POST
+            url: /orders/confirm</pre>
+      <p>A transaction groups an ordered list of child steps under a name.</p>
+
+      <h3>Conditional execution: if</h3>
+      <pre>steps:
+  - if: "{{ProfileStatus}} == '200'"
+    then:
+      - request:
+          name: Load private area
+          url: /private
+    else:
+      - request:
+          name: Return to sign in
+          url: /login</pre>
+      <p>The <code>if</code> value is a condition expression. The <code>then</code> and <code>else</code> properties contain step lists.</p>
+
+      <h3>While loop</h3>
+      <pre>steps:
+  - while:
+      condition: "{{MorePages}} == 'true'"
+      steps:
+        - request:
+            name: Load next page
+            url: /items?page={{Page}}</pre>
+      <p><code>while</code> is a mapping with a non-empty <code>condition</code> and a <code>steps</code> list.</p>
+
+      <h3>Fixed-count loop</h3>
+      <pre>steps:
+  - loop:
+      name: Repeat check
+      for: "3"
+      steps:
+        - request:
+            name: Check status
+            url: /health</pre>
+      <p><code>for</code> is required and must resolve to a non-negative integer. The child steps are executed that many times.</p>
+
+      <h3>Nested WebTest</h3>
+      <pre>steps:
+  - webtest: webtests/auth/login.webtest.yaml
+    bindings:
+      username: ${{users.username}}
+      password: ${{users.password}}</pre>
+      <p><code>webtest</code> identifies the referenced WebTest file. Optional <code>bindings</code> is a map of values passed to the nested WebTest.</p>
+
+      <h3>Call a WebTest file</h3>
+      <pre>steps:
+  - call: webtests/common/cleanup.webtest.yaml
+    params:
+      environment: test</pre>
+      <p><code>call</code> identifies the file to call; optional <code>params</code> is a key/value map passed to it. This is a separate step form from <code>webtest</code>.</p>
+
+      <h3>Code step</h3>
+      <pre>steps:
+  - code: scripts/prepare.csx</pre>
+      <p>The <code>code</code> value identifies the code file to execute.</p>
+
+      <h3>Code request</h3>
+      <pre>steps:
+  - coderequest: MyCompany.Tests.CreateOrder
+    name: Create order
+    args:
+      customerId: ${{users.customerId}}
+    expectedStatus: 201
+    extract: []
+    validate: []</pre>
+      <p><code>coderequest</code> identifies the C# class to execute. Optional <code>args</code> is a map of string arguments. The loader also accepts request-like settings including <code>name</code>, <code>dependentRequests</code>, <code>followRedirects</code>, <code>thinkTime</code>, <code>expectedStatus</code>, <code>ignoreHttpStatusCode</code>, <code>extract</code>, <code>validate</code> and <code>plugins</code>.</p>
+
+      <h2>Extraction and validation rules</h2>
+      <p>Rules are declared as lists under a request's <code>extract</code> or <code>validate</code> property. Every rule requires <code>type</code>. An extraction rule also requires <code>name</code>, which is the context variable populated by the extraction.</p>
+      <pre>extract:
+  - type: statusCode
+    name: LoginStatus
+  - type: header
+    name: RedirectLocation
+    header: Location
+
+validate:
+  - type: header
+    header: Location
+    expected: /dashboard
+    level: high</pre>
+      <h3>Built-in extraction types</h3>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td><code>statusCode</code></td><td>Extracts the HTTP response status code.</td></tr>
+        <tr><td><code>header</code></td><td>Extracts a response header.</td></tr>
+        <tr><td><code>regex</code></td><td>Extracts a value using a regular expression.</td></tr>
+        <tr><td><code>text</code></td><td>Extracts text from the response.</td></tr>
+        <tr><td><code>attribute</code></td><td>Extracts an HTML element attribute.</td></tr>
+        <tr><td><code>hidden</code></td><td>Extracts a hidden form field.</td></tr>
+        <tr><td><code>formField</code></td><td>Extracts a form field value.</td></tr>
+      </tbody></table></div>
+      <h3>Built-in validation types</h3>
+      <div class="table-wrap"><table><thead><tr><th>Type</th><th>Purpose</th></tr></thead><tbody>
+        <tr><td><code>status</code></td><td>Validates the response status.</td></tr>
+        <tr><td><code>textContains</code></td><td>Checks for text in the response.</td></tr>
+        <tr><td><code>maxTimeMs</code></td><td>Checks a maximum response time in milliseconds.</td></tr>
+        <tr><td><code>responseUrl</code></td><td>Validates the response URL.</td></tr>
+        <tr><td><code>formField</code></td><td>Validates a form field.</td></tr>
+        <tr><td><code>tagRequired</code></td><td>Checks that a required HTML tag is present.</td></tr>
+        <tr><td><code>attributeRequired</code></td><td>Checks that a required HTML attribute is present.</td></tr>
+        <tr><td><code>header</code></td><td>Validates a response header.</td></tr>
+      </tbody></table></div>
+      <p>Validation rules support <code>level</code> values <code>low</code>, <code>medium</code> and <code>high</code>; the default is <code>low</code>. The optional <code>required</code> flag defaults to <code>false</code>. Rule-specific parameters are supplied as additional properties on the rule mapping.</p>
+      <p>The <code>custom</code> rule type can select a registered rule by setting its <code>rule</code> argument. Custom rules must be registered by the runtime or a plugin.</p>
+
+      <h2>Plugins</h2>
+      <p>WebTest-wide plugins are declared under the root <code>plugins</code> mapping. Use <code>webTest</code> for WebTest plugins and <code>webTestRequest</code> for global request plugins.</p>
+      <pre>plugins:
+  webTest:
+    - name: MyCompany.TestLifecyclePlugin
+      params:
+        environment: test
+  webTestRequest:
+    - name: MyCompany.RequestPlugin
+      params:
+        trace: "true"</pre>
+      <p>Request-specific plugins are declared as a list under the request's <code>plugins</code> property. Each plugin entry accepts <code>name</code> (or <code>type</code>) and an optional <code>params</code> mapping.</p>
+
+      <h2>Credentials and network settings</h2>
+      <pre>credentials:
+  service:
+    type: basic
+    user: service-user
+    password: secret
+
+clientCertificate:
+  path: certificates/client.pfx
+  password: secret
+
+proxy:
+  url: http://proxy.example.test:8080
+  bypass:
+    - localhost</pre>
+      <p>Credential entries are named mappings with <code>type</code>, <code>user</code> and <code>password</code>. The client certificate accepts <code>path</code> and optional <code>password</code>. Proxy settings accept <code>url</code> and an optional <code>bypass</code> list.</p>
+
+      <div class="callout">
+        <strong>Keep the reference aligned with the loader.</strong>
+        <p>This chapter describes the WebTest format parsed by the current CALIBROs Engine loader. Load-test configuration files are a different YAML format and are not covered by this reference.</p>
+      </div>
+
+      <div class="next"><a href="../request-inspector/"><small>Previous chapter</small><strong>← Request Inspector</strong></a><a href="../troubleshooting/"><small>Next chapter</small><strong>Troubleshooting →</strong></a></div>
+      <footer>© <a href="https://gaamsoft.com/">GaaM Soft</a> &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
