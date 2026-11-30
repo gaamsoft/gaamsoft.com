@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <meta name="description" content="Understand context values, response extraction and variable expressions in CALIBROs WebTests.">
+  <title>Variables &amp; Context | CALIBROs User Manual</title>
+  <style>
+    :root{color-scheme:light;--ink:#172b4d;--muted:#60738d;--blue:#1674d1;--line:#e2eaf3;--bg:#f5f8fc}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}
+    .topbar-inner{width:min(1440px,100% - 48px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:750;letter-spacing:-.4px;font-size:20px}.brand span{color:var(--blue)}.top-note{font-size:12px;color:var(--muted);letter-spacing:1.2px}
+    .layout{width:min(1440px,100%);margin:auto;display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh - 66px)}
+    aside{padding:34px 22px 48px 24px;border-right:1px solid var(--line);background:#f9fbfe}.nav-title{font-size:11px;font-weight:750;letter-spacing:1.5px;color:#8091a7;text-transform:uppercase;margin:0 0 12px 12px}
+    .side-nav{display:grid;gap:4px}.side-nav a{padding:8px 12px;border-radius:8px;color:#536982;font-size:13px;line-height:1.4}.side-nav a:hover{background:#edf4fc;color:var(--blue)}.side-nav a.active{background:#e8f2fd;color:#1268bd;font-weight:700}
+    main{min-width:0;padding:52px clamp(28px,6vw,88px) 72px;max-width:1080px}.breadcrumbs{font-size:13px;color:var(--muted);margin-bottom:28px}.breadcrumbs a{color:var(--blue)}
+    .eyebrow{font-size:12px;letter-spacing:1.7px;font-weight:750;color:var(--blue);text-transform:uppercase}h1{font-size:clamp(38px,5vw,54px);line-height:1.12;letter-spacing:-2px;margin:12px 0 16px}
+    .lead{font-size:19px;line-height:1.65;color:#526984;max-width:780px;margin:0 0 34px}
+    h2{font-size:25px;letter-spacing:-.6px;margin:42px 0 12px;line-height:1.25}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 16px;color:#425872}ul,ol{padding-left:23px;margin:10px 0 22px;color:#425872}li{padding:4px 0}
+    .callout{border:1px solid #cfe2f7;background:#eff6fe;border-radius:12px;padding:18px 20px;margin:28px 0 34px}.callout strong{display:block;color:#145fa8;margin-bottom:4px}.callout p{margin:0;color:#425d7a}
+    code{font-family:Consolas,"Cascadia Code",monospace;font-size:.92em;background:#edf2f8;padding:2px 6px;border-radius:5px;color:#24496e}
+    pre{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px 22px;overflow:auto;font:14px/1.8 Consolas,"Cascadia Code",monospace;color:#34516f;margin:18px 0 26px}
+    .next{display:flex;justify-content:space-between;gap:14px;margin-top:54px;padding-top:24px;border-top:1px solid var(--line)}.next a{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 17px;min-width:210px}.next small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.next strong{color:var(--blue)}
+    footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font-size:12px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:16px 24px;overflow-x:auto}.nav-title{display:none}.side-nav{display:flex;min-width:max-content}.side-nav a{white-space:nowrap}main{padding:38px 24px 56px}}
+    @media(max-width:560px){.topbar-inner{width:calc(100% - 32px)}.top-note{display:none}h1{letter-spacing:-1.3px}.lead{font-size:17px}.next{flex-direction:column}.next a{width:100%}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner"><a class="brand" href="https://gaamsoft.com/">GaaM <span>Soft</span></a><a class="top-note" href="../">CALIBROs USER MANUAL</a></div></header>
+  <div class="layout">
+    <aside aria-label="Manual navigation">
+      <p class="nav-title">User manual</p>
+      <nav class="side-nav">
+        <a href="../introduction/">01 &nbsp; Introduction</a>
+        <a href="../create-new-project/">02 &nbsp; Create New Project</a>
+        <a href="../getting-started/">03 &nbsp; Getting Started</a>
+        <a href="../webtest-designer/">04 &nbsp; WebTest Designer</a>
+        <a href="../browser-recording/">05 &nbsp; Browser Recording</a>
+        <a href="../http-requests/">06 &nbsp; HTTP Requests</a>
+        <a class="active" href="../variables-context/" aria-current="page">07 &nbsp; Variables &amp; Context</a>
+        <a href="../data-sources/">08 &nbsp; Data Sources</a>
+        <a href="../nested-webtests/">09 &nbsp; Nested WebTests</a>
+        <a href="../debugging/">10 &nbsp; Debugging</a>
+        <a href="../request-inspector/">11 &nbsp; Request Inspector</a>
+        <a href="../yaml-reference/">12 &nbsp; YAML Reference</a>
+        <a href="../troubleshooting/">13 &nbsp; Troubleshooting</a>
+      </nav>
+    </aside>
+    <main>
+      <div class="breadcrumbs"><a href="../">User Manual</a> &nbsp;›&nbsp; <a href="../http-requests/">HTTP Requests</a> &nbsp;›&nbsp; Variables &amp; Context</div>
+      <div class="eyebrow">Chapter 07</div>
+      <h1>Variables &amp; Context</h1>
+      <p class="lead">A WebTest often needs to keep values produced by one step and reuse them later. CALIBROs provides a context for named values, and request extraction rules can add response data to that context while the WebTest is running.</p>
+
+      <div class="callout">
+        <strong>Capture once, reuse in later steps.</strong>
+        <p>For example, extract a response status code or a value from an HTML response, then refer to the named value in a later request or in a conditional step.</p>
+      </div>
+
+      <h2>Define initial context values</h2>
+      <p>Use the top-level <code>context</code> mapping to declare values that are available when the WebTest starts. Each key is the variable name and its value is the initial value.</p>
+      <pre>version: 1
+name: Context example
+
+context:
+  Vartest: sample
+  Counter: 5
+
+steps:
+  - if: "{{Vartest}} == 'sample'"
+    then:
+      - request:
+          name: Continue
+          method: GET
+          url: https://example.test/</pre>
+      <p>In this example, <code>Vartest</code> and <code>Counter</code> are initialized before the steps execute. The conditional expression uses <code>{{Vartest}}</code> to read the current value.</p>
+
+      <h2>Extract values from an HTTP response</h2>
+      <p>An HTTP request can declare an <code>extract</code> list. Each extraction rule specifies a rule <code>type</code> and the destination variable <code>name</code>. The extracted value is stored in the WebTest context under that name.</p>
+      <pre>steps:
+  - request:
+      name: Read protected page
+      method: GET
+      url: https://the-internet.herokuapp.com/secure
+      extract:
+        - type: statusCode
+          name: VarStatusCode</pre>
+      <p>The built-in <code>statusCode</code> extraction rule stores the HTTP response status code as text. The example creates the context value <code>VarStatusCode</code>.</p>
+
+      <h2>Use extracted values in later steps</h2>
+      <p>Once a value has been extracted, it can be referenced by its name in subsequent steps. For example, an <code>if</code> step can compare the status code and choose which steps to execute:</p>
+      <pre>steps:
+  - request:
+      name: Request HOME
+      method: GET
+      url: https://the-internet.herokuapp.com/secure
+      extract:
+        - type: statusCode
+          name: VarStatusCode
+
+  - if: "{{VarStatusCode}} == '302'"
+    then:
+      - webtest: /webtests/secure/secure-login.webtest.yaml
+        bindings:
+          user: test-user</pre>
+      <p>The expression <code>{{VarStatusCode}}</code> is resolved using the current context. In this example, the nested WebTest is called only when the extracted status code is <code>302</code>.</p>
+
+      <h2>Use values in request fields</h2>
+      <p>Context expressions can be used in WebTest definitions where a value is expected, so a value captured earlier can be reused instead of hard-coding it. The same double-brace form is used to refer to a context value:</p>
+      <pre>steps:
+  - request:
+      name: Load account
+      method: GET
+      url: https://example.test/accounts/{{AccountId}}</pre>
+      <p>Here, <code>AccountId</code> must already exist in the context when this request is evaluated. The example illustrates the expression form; the value itself must be supplied by an earlier context declaration or extraction.</p>
+
+      <h2>Extraction rule types</h2>
+      <p>Extraction rules are selected by their <code>type</code>. The built-in rules available in the current engine include:</p>
+      <ul>
+        <li><strong><code>statusCode</code></strong> — stores the HTTP response status code.</li>
+        <li><strong><code>header</code></strong> — stores the value of a response header; provide the header name using the <code>header</code> argument.</li>
+        <li><strong><code>regex</code></strong> — extracts a regular-expression match from the response body using <code>pattern</code>; optional arguments include <code>group</code> and <code>ignoreCase</code>.</li>
+        <li><strong><code>text</code></strong> — extracts text between the configured <code>start</code> and <code>end</code> delimiters.</li>
+        <li><strong><code>attribute</code></strong> — extracts an HTML attribute by specifying <code>tag</code> and <code>attribute</code>, with optional matching filters and index.</li>
+        <li><strong><code>hidden</code></strong> — extracts the value of a hidden HTML input by its <code>field</code> name.</li>
+        <li><strong><code>formField</code></strong> — extracts the value of an HTML input by its <code>field</code> name.</li>
+      </ul>
+      <p>For example, to capture a response header:</p>
+      <pre>extract:
+  - type: header
+    name: RedirectLocation
+    header: Location</pre>
+      <p>For custom extraction behavior, CALIBROs also supports extension points through its plugin SDK. Plugin-provided rule types depend on the plugins installed in the project.</p>
+
+      <div class="callout">
+        <strong>Context values and data-source values are related, but declared differently.</strong>
+        <p>Use <code>context</code> for values initialized or produced during a WebTest. Use the top-level <code>data</code> section for values read from a data provider, such as a CSV file. See the Data Sources chapter for the <code>${{source.column}}</code> expression syntax.</p>
+      </div>
+
+      <h2>Keep variable names clear</h2>
+      <p>Choose names that describe what a value represents, such as <code>VarStatusCode</code>, <code>RedirectLocation</code> or <code>AccountId</code>. This makes later requests and conditions easier to understand, especially when a WebTest contains many steps.</p>
+
+      <div class="next"><a href="../http-requests/"><small>Previous chapter</small><strong>← HTTP Requests</strong></a><a href="../data-sources/"><small>Next chapter</small><strong>Data Sources →</strong></a></div>
+      <footer>© GaaM Soft &nbsp;·&nbsp; CALIBROs User Manual</footer>
+    </main>
+  </div>
+</body>
+</html>
